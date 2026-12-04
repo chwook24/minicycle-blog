@@ -17,7 +17,8 @@ so nothing in `_tools/` is published.
 4. Link the article from both blog indexes and from at least three related articles.
 5. Use the WebP `<picture>` pattern for its images (see any article) and the small
    `minicycle-app-icon-96.png` / `-160.png` marks.
-6. Write Korean copy in the -요 style, with no middle dots (·), em dashes or tildes for ranges.
+6. Write Korean copy, including the title and meta description, in the -요 style, with no middle
+   dots (·), em dashes or tildes for ranges.
 7. Run `_tools/check_site.py`.
 
 ## IndexNow (Bing, Naver, Yandex, Seznam, Yep)

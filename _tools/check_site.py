@@ -122,6 +122,11 @@ def ko_copy_issues(raw):
             issues.append('formal -습니다 ending in shared Korean copy: ' + ' '.join(text.split())[:80])
         if '·' in text or '&middot;' in text or '—' in text:
             issues.append('middle dot or em dash in shared Korean copy: ' + ' '.join(text.split())[:80])
+    # Titles and descriptions show up in search results, cards and feeds, so they follow the same rule.
+    for what, m in (('title', re.search(r'<title>(.*?)</title>', raw, re.S)),
+                    ('meta description', re.search(r'<meta name="description" content="([^"]*)"', raw))):
+        if m and KO_FORMAL.search(html_lib.unescape(m.group(1))):
+            issues.append(f'formal -습니다 ending in Korean {what}: {html_lib.unescape(m.group(1))[:80]}')
     return issues
 
 
