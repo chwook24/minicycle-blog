@@ -52,8 +52,12 @@ def url_for(rel):
 
 
 def changed_since(ref, known):
-    out = subprocess.run(['git', '-C', ROOT, 'diff', '--name-only', f'{ref}..HEAD'],
-                         check=True, capture_output=True, text=True).stdout.split()
+    try:
+        out = subprocess.run(['git', '-C', ROOT, 'diff', '--name-only', f'{ref}..HEAD'],
+                             check=True, capture_output=True, text=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError) as e:
+        detail = getattr(e, 'stderr', '') or e
+        sys.exit(f'--since needs a git checkout with {ref!r}: {str(detail).strip().splitlines()[0]}')
     urls = {url_for(p) for p in out if p.endswith('.html')}
     return [u for u in known if u in urls]
 
@@ -62,9 +66,9 @@ def live_key_ok(key):
     req = urllib.request.Request(f'{SITE}/{key}.txt', headers={'User-Agent': USER_AGENT})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
-            return r.status == 200 and r.read().decode().strip() == key
-    except urllib.error.URLError:
-        return False
+            return r.status == 200 and r.read().decode('utf-8', 'replace').strip() == key
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return False  # HTTPError is a URLError; timeouts and resets are OSErrors
 
 
 def main():
@@ -113,6 +117,10 @@ def main():
         meaning = {400: 'bad request', 403: 'key not valid or key file not found',
                    422: 'URLs do not belong to the host or key mismatch', 429: 'too many requests'}
         print(f'HTTP {e.code}: {meaning.get(e.code, e.reason)}')
+        return 1
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        reason = getattr(e, 'reason', e)
+        print(f'could not reach {args.endpoint}: {reason}. Nothing was submitted; try again later.')
         return 1
 
 
