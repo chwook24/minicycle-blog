@@ -105,7 +105,10 @@ class Page(HTMLParser):
             self._ld_buf += data
 
 
-KO_FORMAL = re.compile(r'(습니다|합니다|됩니다|입니다)[.!?]?(?=\s|<|$)')
+# Formal -ㅂ니다/-ㅂ니까 endings: any syllable with a ㅂ final consonant followed by 니다 or 니까
+# (습니다, 합니다, 입니다, 됩니다, but also 다룹니다, 봅니다, 줍니다, 갑니다).
+_B_FINAL = ''.join(chr(0xAC00 + i) for i in range(11172) if i % 28 == 17)
+KO_FORMAL = re.compile('[' + _B_FINAL + r'](?:니다|니까)[.!?]?(?=[\s<"”’)]|$)')
 KO_TEMPLATE_BLOCKS = re.compile(
     r'<figcaption>.*?</figcaption>|<section class="callout".*?</section>|'
     r'<section class="author-card".*?</section>|<div class="editorial-note">.*?</div>|'
@@ -123,11 +126,25 @@ def ko_copy_issues(raw):
         if '·' in text or '&middot;' in text or '—' in text:
             issues.append('middle dot or em dash in shared Korean copy: ' + ' '.join(text.split())[:80])
     # Titles and descriptions show up in search results, cards and feeds, so they follow the same rule.
-    for what, m in (('title', re.search(r'<title>(.*?)</title>', raw, re.S)),
-                    ('meta description', re.search(r'<meta name="description" content="([^"]*)"', raw))):
-        if m and KO_FORMAL.search(html_lib.unescape(m.group(1))):
-            issues.append(f'formal -습니다 ending in Korean {what}: {html_lib.unescape(m.group(1))[:80]}')
+    snippets = [('title', m.group(1)) for m in re.finditer(r'<title>(.*?)</title>', raw, re.S)]
+    snippets += [(m.group(1), m.group(2)) for m in re.finditer(
+        r'<meta (?:name|property)="((?:og:|twitter:)?(?:title|description))" content="([^"]*)"', raw)]
+    for raw_ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S):
+        snippets += [('JSON-LD ' + k, v) for k, v in re.findall(r'"(description|headline)":"((?:[^"\\]|\\.)*)"', raw_ld)]
+    for what, value in snippets:
+        value = html_lib.unescape(value)
+        if KO_FORMAL.search(value):
+            issues.append(f'formal -습니다 ending in Korean {what}: {value[:80]}')
     return issues
+
+
+def ko_page_copy_issues(raw):
+    """Korean hub pages (home, blog index, about, support, privacy) are all interface copy,
+    so their whole visible text uses -yo endings, not only the shared template blocks."""
+    text = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', raw, flags=re.S)
+    text = html_lib.unescape(re.sub(r'<[^>]+>', ' ', text))
+    return ['formal -습니다 ending in Korean page copy: ' + ' '.join(text[max(0, m.start() - 40):m.end()].split())
+            for m in KO_FORMAL.finditer(text)][:3]
 
 
 def ko_text_issues(raw):
@@ -263,6 +280,9 @@ def main():
         if pages[u].lang == 'ko':
             for issue in ko_text_issues(raw_html[u]):
                 errors.append(f'{issue} on {u}')
+            if not re.match(re.escape(SITE) + r'/ko/blog/[^/]+/$', u):
+                for issue in ko_page_copy_issues(raw_html[u]):
+                    errors.append(f'{issue} on {u}')
     for k, v in titles.items():
         if len(v) > 1:
             errors.append(f'duplicate title "{k}": {v}')
