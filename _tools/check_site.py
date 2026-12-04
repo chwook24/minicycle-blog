@@ -103,6 +103,26 @@ class Page(HTMLParser):
             self._ld_buf += data
 
 
+KO_FORMAL = re.compile(r'(습니다|합니다|됩니다|입니다)[.!?]?(?=\s|<|$)')
+KO_TEMPLATE_BLOCKS = re.compile(
+    r'<figcaption>.*?</figcaption>|<section class="callout".*?</section>|'
+    r'<section class="author-card".*?</section>|<div class="editorial-note">.*?</div>|'
+    r'<footer class="site-footer">.*?</footer>', re.S)
+
+
+def ko_copy_issues(raw):
+    """Korean UX-writing rules from the app repo's AGENTS.md, for shared template copy:
+    polite -yo endings (no -seumnida forms) and no middle dots or em dashes."""
+    issues = []
+    for block in KO_TEMPLATE_BLOCKS.findall(raw):
+        text = re.sub(r'<[^>]+>', ' ', block)
+        if KO_FORMAL.search(text):
+            issues.append('formal -습니다 ending in shared Korean copy: ' + ' '.join(text.split())[:80])
+        if '·' in text or '&middot;' in text or '—' in text:
+            issues.append('middle dot or em dash in shared Korean copy: ' + ' '.join(text.split())[:80])
+    return issues
+
+
 def html_text(s):
     return ' '.join((s or '').split())
 
@@ -126,15 +146,17 @@ def file_for(url):
 
 def main():
     errors, warnings = [], []
-    pages = {}
+    pages, raw_html = {}, {}
     for d, dirs, files in os.walk(ROOT):
         dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
         for fn in files:
             if fn.endswith('.html'):
                 path = os.path.join(d, fn)
                 pg = Page()
-                pg.feed(open(path, encoding='utf-8').read())
+                raw = open(path, encoding='utf-8').read()
+                pg.feed(raw)
                 pages[url_for(path)] = pg
+                raw_html[url_for(path)] = raw
 
     redirects = {u: p for u, p in pages.items() if p.refresh}
     special = {SITE + '/404.html'}
@@ -213,6 +235,10 @@ def main():
         other = alt.get('en' if lang_self == 'ko' else 'ko')
         if other in pages and pages[other].alternates.get(lang_self) != u:
             errors.append(f'hreflang not reciprocal: {u} <-> {other}')
+    for u in sorted(indexable | special):
+        if pages[u].lang == 'ko' or u == SITE + '/404.html':
+            for issue in ko_copy_issues(raw_html[u]):
+                errors.append(f'{issue} on {u}')
     for k, v in titles.items():
         if len(v) > 1:
             errors.append(f'duplicate title "{k}": {v}')
