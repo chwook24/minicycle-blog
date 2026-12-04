@@ -246,7 +246,7 @@
         <section class="article-section" aria-labelledby="section-1">
   <h2 id="section-1">앱 기록</h2>
 <p>생리 날짜, 날짜별 메모, 성생활 표시, 주기 및 앱 설정은 기본적으로 기기에 저장됩니다. MiniCycle 계정은 필요하지 않으며, MiniCycle이 운영하는 서버에 주기 이력을 저장하지 않습니다.</p>
-<p>iCloud 저장을 켜면 <a class="source-link" href="https://minicycle.net/ko/privacy/">개인정보 처리방침</a>에 설명한 것처럼 Apple CloudKit의 비공개 저장 공간을 통해 생리 시작일과 종료일, 날짜별 메모, 성생활 표시를 같은 Apple 계정의 기기 사이에서 동기화합니다. 알림 설정과 성생활 표시를 숨기는 설정을 포함한 앱 설정은 각 기기에 따로 유지됩니다. 새 iPhone에서는 iCloud 저장을 켠 뒤 기록을 확인하고, 해당 설정도 별도로 확인하세요. 이전 앱 버전에서 만든 백업에는 설정이 포함될 수 있으며, Apple의 기기 전체 전송·백업은 별도 과정입니다.</p>
+<p>iCloud 저장을 켜면 <a class="source-link" href="https://minicycle.net/ko/privacy/">개인정보 처리방침</a>에 설명한 것처럼 Apple CloudKit의 비공개 저장 공간을 통해 생리 시작일과 종료일, 날짜별 메모, 성생활 표시를 같은 Apple 계정의 기기 사이에서 동기화합니다. 알림 설정과 성생활 표시를 숨기는 설정을 포함한 앱 설정은 각 기기에 따로 유지됩니다. 새 iPhone에서는 iCloud 저장을 켠 뒤 기록을 확인하고, 해당 설정도 별도로 확인하세요. 이전 앱 버전에서 만든 백업에는 설정이 포함될 수 있으며, Apple의 기기 전체 전송이나 백업은 별도 과정입니다.</p>
 </section>
 <section class="article-section" aria-labelledby="section-2">
   <h2 id="section-2">Firebase Analytics</h2>
@@ -255,7 +255,7 @@
 </section>
 <section class="article-section" aria-labelledby="section-3">
   <h2 id="section-3">MiniCycle 사용자 정의 이벤트에 넣지 않는 정보</h2>
-<p>MiniCycle이 직접 정의한 이벤트 매개변수에는 생리 날짜, 메모 본문, 성생활 표시, 기록 유형, 기록 입력 위치, 건강 관련 검증 실패 사유, 정확한 주기 설정값, 정확한 알림 시간, 주기 이력을 넣지 않도록 설계했습니다. 일반화된 핵심 동작 이벤트는 생성·수정·삭제·초기화와 성공·차단 여부만 구분합니다.</p>
+<p>MiniCycle이 직접 정의한 이벤트 매개변수에는 생리 날짜, 메모 본문, 성생활 표시, 기록 유형, 기록 입력 위치, 건강 관련 검증 실패 사유, 정확한 주기 설정값, 정확한 알림 시간, 주기 이력을 넣지 않도록 설계했습니다. 일반화된 핵심 동작 이벤트는 생성, 수정, 삭제, 초기화와 성공 또는 차단 여부만 구분합니다.</p>
 <p>이 설명은 MiniCycle이 정의한 이벤트에 관한 것입니다. Firebase SDK가 자동으로 수집하는 이벤트와 메타데이터는 Google의 최신 문서를 기준으로 확인해야 합니다.</p>
 </section>
 <section class="article-section" aria-labelledby="section-4">
@@ -289,7 +289,7 @@
                       <p class="eyebrow">MiniCycle 편집 기준</p>
                       <h2 id="references-title">참고 자료</h2>
                       <ul class="references">
-        <li><a href="https://minicycle.net/ko/privacy/" lang="en">MiniCycle Privacy Policy.</a></li>
+        <li><a href="https://minicycle.net/ko/privacy/">MiniCycle 개인정보 처리방침.</a></li>
 <li><a href="https://firebase.google.com/docs/analytics" lang="en">Firebase. Google Analytics for Firebase.</a></li>
 <li><a href="https://developer.apple.com/app-store/app-privacy-details/" lang="en">Apple. App privacy details on the App Store.</a></li>
                       </ul>
@@ -322,14 +322,14 @@
                   <a class="text-link section-link" href="../">전체 글<span aria-hidden="true">&nbsp;&rarr;</span></a>
                 </div>
                 <div class="post-grid related-grid">
-        <article class="post-card related-card" data-guide-card data-topic="privacy" data-search-value="작동 방식 인터넷 없이도 생리 기록이 될까요: minicycle 오프라인 사용 minicycle의 기록·예측·로컬 알림은 오프라인에서도 사용할 수 있습니다. firebase analytics와 선택형 icloud 동기화처럼 연결이 필요한 부분도 함께 설명합니다.">
+        <article class="post-card related-card" data-guide-card data-topic="privacy" data-search-value="작동 방식 인터넷 없이도 생리 기록이 될까요: minicycle 오프라인 사용 minicycle의 기록, 예측, 로컬 알림은 오프라인에서도 사용할 수 있습니다. firebase analytics와 선택형 icloud 동기화처럼 연결이 필요한 부분도 함께 설명합니다.">
   <picture><source type="image/webp" srcset="../../../assets/blog-privacy-lock-editorial-20260906-480.webp 480w, ../../../assets/blog-privacy-lock-editorial-20260906-800.webp 800w, ../../../assets/blog-privacy-lock-editorial-20260906-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 380px"><img class="post-card-image" src="../../../assets/blog-privacy-lock-editorial-20260906.jpg" alt="책상에서 노트를 덮고 휴대폰을 자신 쪽으로 들고 있는 여성을 그린 과슈 일러스트" width="1200" height="675" loading="lazy" decoding="async"></picture>
   <div class="post-card-topline">
     <p class="category-pill">작동 방식</p>
     <span class="card-accent" aria-hidden="true"></span>
   </div>
   <h3><a href="../use-minicycle-period-tracker-offline/">인터넷 없이도 생리 기록이 될까요: MiniCycle 오프라인 사용</a></h3>
-  <p class="post-description">MiniCycle의 기록·예측·로컬 알림은 오프라인에서도 사용할 수 있습니다. Firebase Analytics와 선택형 iCloud 동기화처럼 연결이 필요한 부분도 함께 설명합니다.</p>
+  <p class="post-description">MiniCycle의 기록, 예측, 로컬 알림은 오프라인에서도 사용할 수 있습니다. Firebase Analytics와 선택형 iCloud 동기화처럼 연결이 필요한 부분도 함께 설명합니다.</p>
   <div class="post-card-footer">
     <p class="post-meta"><time datetime="2026-06-21">2026.06.21</time><span aria-hidden="true">&middot;</span>약 3분</p>
     <span class="text-link" aria-hidden="true">글 읽기<span>&nbsp;&rarr;</span></span>

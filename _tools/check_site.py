@@ -9,7 +9,7 @@ robots noindex, hreflang targets and reciprocity, duplicate titles and
 descriptions, Article JSON-LD dates, sitemap coverage/alternates/lastmod,
 feed coverage, blog index coverage, and inbound internal links (orphans).
 """
-import json, os, re, sys, xml.etree.ElementTree as ET
+import html as html_lib, json, os, re, sys, xml.etree.ElementTree as ET
 from collections import defaultdict
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse, unquote
@@ -122,6 +122,20 @@ def ko_copy_issues(raw):
             issues.append('formal -습니다 ending in shared Korean copy: ' + ' '.join(text.split())[:80])
         if '·' in text or '&middot;' in text or '—' in text:
             issues.append('middle dot or em dash in shared Korean copy: ' + ' '.join(text.split())[:80])
+    return issues
+
+
+def ko_text_issues(raw):
+    """Whole-page Korean text: no middle dots (except the aria-hidden meta separators),
+    no em dashes, and en dashes rather than tildes for numeric ranges."""
+    text = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', raw, flags=re.S)
+    text = text.replace('<span aria-hidden="true">&middot;</span>', ' ')
+    text = html_lib.unescape(re.sub(r'<[^>]+>', ' ', text) + ' ' + ' '.join(re.findall(r'content="([^"]*)"', raw)))
+    issues = []
+    for pat, what in ((r'\S{0,12}·\S{0,12}', 'middle dot'), (r'\S{0,12}—\S{0,12}', 'em dash'),
+                      (r'\d\s?~\s?\d', 'tilde range (use an en dash)')):
+        for m in sorted(set(re.findall(pat, text)))[:3]:
+            issues.append(f'{what} in Korean text: {m}')
     return issues
 
 
@@ -240,6 +254,9 @@ def main():
     for u in sorted(indexable | special):
         if pages[u].lang == 'ko' or u == SITE + '/404.html':
             for issue in ko_copy_issues(raw_html[u]):
+                errors.append(f'{issue} on {u}')
+        if pages[u].lang == 'ko':
+            for issue in ko_text_issues(raw_html[u]):
                 errors.append(f'{issue} on {u}')
     for k, v in titles.items():
         if len(v) > 1:
