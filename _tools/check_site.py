@@ -342,6 +342,13 @@ def main():
         if n < 3:
             errors.append(f'home links to only {n} articles: {home}')
 
+    # IndexNow key file: exactly one <32 hex>.txt at the root containing its own name
+    keys = [f for f in os.listdir(ROOT) if re.fullmatch(r'[0-9a-f]{32}\.txt', f)]
+    if len(keys) != 1:
+        errors.append(f'expected one IndexNow key file at the root, found {keys}')
+    elif open(os.path.join(ROOT, keys[0]), encoding='utf-8').read().strip() != keys[0][:-4]:
+        errors.append(f'IndexNow key file {keys[0]} must contain only its own name')
+
     print(f'pages: {len(pages)}  indexable: {len(indexable)}  articles: {len(articles)}  '
           f'redirect stubs: {len(redirects)}  sitemap urls: {len(sm_urls)}  feed items: {len(feed_links)}')
     for w in warnings:
