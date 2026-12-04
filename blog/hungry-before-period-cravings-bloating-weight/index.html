@@ -1,0 +1,432 @@
+        <!doctype html>
+        <html lang="en">
+                <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="color-scheme" content="light dark">
+          <meta name="theme-color" content="#fbf8fa" data-theme-color>
+          <title>Hungry before your period? Cravings, bloating and weight gain</title>
+          <meta name="description" content="More hunger, cravings, bloating and a higher number on the scale are common before a period. Learn why, how long it lasts, what helps, and when to get checked.">
+          <link rel="canonical" href="https://minicycle.net/blog/hungry-before-period-cravings-bloating-weight/">
+            <link rel="alternate" hreflang="en" href="https://minicycle.net/blog/hungry-before-period-cravings-bloating-weight/">
+    <link rel="alternate" hreflang="ko" href="https://minicycle.net/ko/blog/hungry-before-period-cravings-bloating-weight/">
+    <link rel="alternate" hreflang="x-default" href="https://minicycle.net/blog/hungry-before-period-cravings-bloating-weight/">
+          <link rel="alternate" type="application/rss+xml" title="MiniCycle Blog" href="https://minicycle.net/feed.xml">
+          <meta property="og:type" content="article">
+          <meta property="og:site_name" content="MiniCycle">
+          <meta property="og:locale" content="en_US">
+          <meta property="og:locale:alternate" content="ko_KR">
+          <meta property="og:title" content="Hungry before your period? Cravings, bloating and weight gain">
+          <meta property="og:description" content="More hunger, cravings, bloating and a higher number on the scale are common before a period. Learn why, how long it lasts, what helps, and when to get checked.">
+          <meta property="og:url" content="https://minicycle.net/blog/hungry-before-period-cravings-bloating-weight/">
+          <meta property="og:image" content="https://minicycle.net/assets/blog-cycle-patterns-illustration-20260906.jpg">
+          <meta property="og:image:type" content="image/jpeg">
+          <meta property="og:image:alt" content="Gouache illustration of a woman writing in a notebook at a desk by a window">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:title" content="Hungry before your period? Cravings, bloating and weight gain">
+          <meta name="twitter:description" content="More hunger, cravings, bloating and a higher number on the scale are common before a period. Learn why, how long it lasts, what helps, and when to get checked.">
+          <meta name="twitter:image" content="https://minicycle.net/assets/blog-cycle-patterns-illustration-20260906.jpg">
+          <meta name="twitter:image:alt" content="Gouache illustration of a woman writing in a notebook at a desk by a window">
+            <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+        <script>
+  (() => {
+    const storageKey = 'minicycle-theme';
+    const root = document.documentElement;
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    root.classList.add('js');
+
+    function storedTheme() {
+      try {
+        const value = window.localStorage.getItem(storageKey);
+        return value === 'light' || value === 'dark' ? value : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function currentTheme() {
+      return root.dataset.theme || (systemTheme.matches ? 'dark' : 'light');
+    }
+
+    function updateThemeUI() {
+      const dark = currentTheme() === 'dark';
+      const themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) themeColor.setAttribute('content', dark ? '#121014' : '#fbf8fa');
+      const toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+      const label = dark
+        ? toggle.dataset.lightLabel
+        : toggle.dataset.darkLabel;
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
+    }
+
+    const savedTheme = storedTheme();
+    if (savedTheme) root.dataset.theme = savedTheme;
+    updateThemeUI();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+      updateThemeUI();
+      toggle.addEventListener('click', () => {
+        const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = nextTheme;
+        try {
+          window.localStorage.setItem(storageKey, nextTheme);
+        } catch (_) {
+          // The selected theme still applies for this page when storage is unavailable.
+        }
+        updateThemeUI();
+      });
+      if (typeof systemTheme.addEventListener === 'function') {
+        systemTheme.addEventListener('change', () => {
+          if (!root.dataset.theme) updateThemeUI();
+        });
+      }
+      window.addEventListener('storage', (event) => {
+        if (event.key !== storageKey) return;
+        if (event.newValue === 'light' || event.newValue === 'dark') {
+          root.dataset.theme = event.newValue;
+        } else {
+          delete root.dataset.theme;
+        }
+        updateThemeUI();
+      });
+    });
+  })();
+</script>
+
+          <link rel="stylesheet" href="../../styles.css?v=20261203-1">
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-EVWW34DFGG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EVWW34DFGG');
+  function trackAppStoreClick(link) {
+    if (typeof gtag !== 'function') return true;
+    gtag('event', 'app_store_click', {
+      link_url: link.href,
+      link_text: link.textContent.trim(),
+      language: link.dataset.language,
+      placement: link.dataset.placement,
+      content_group: link.dataset.contentGroup || '',
+      transport_type: 'beacon'
+    });
+    return true;
+  }
+  function trackBlogArticleEngagement() {
+    const article = document.querySelector('article.article[data-content-group]');
+    if (!article || typeof gtag !== 'function') return;
+
+    const progressThresholds = [50, 75, 90];
+    const sentProgress = new Set();
+    const minReadMs = Number(article.dataset.minReadMs || 30000);
+    let maxPercent = 0;
+    let readCompleteSent = false;
+    let activeMs = 0;
+    let lastTick = Date.now();
+    let wasActive = !document.hidden && document.hasFocus();
+
+    function recordActiveTime() {
+      const now = Date.now();
+      if (wasActive) activeMs += now - lastTick;
+      lastTick = now;
+      wasActive = !document.hidden && document.hasFocus();
+    }
+
+    function articlePercent() {
+      const articleTop = article.getBoundingClientRect().top + window.scrollY;
+      const articleHeight = Math.max(article.offsetHeight, 1);
+      const viewportBottom = window.scrollY + window.innerHeight;
+      return Math.max(0, Math.min(100, Math.floor(((viewportBottom - articleTop) / articleHeight) * 100)));
+    }
+
+    function send(eventName, params) {
+      gtag('event', eventName, Object.assign({
+        language: article.dataset.language,
+        content_group: article.dataset.contentGroup,
+        article_path: window.location.pathname,
+        transport_type: 'beacon'
+      }, params));
+    }
+
+    function evaluate() {
+      recordActiveTime();
+      maxPercent = Math.max(maxPercent, articlePercent());
+
+      progressThresholds.forEach((threshold) => {
+        if (maxPercent >= threshold && !sentProgress.has(threshold)) {
+          sentProgress.add(threshold);
+          send('blog_article_progress', {
+            scroll_percent: threshold,
+            active_seconds: Math.round(activeMs / 1000)
+          });
+        }
+      });
+
+      if (!readCompleteSent && maxPercent >= 90 && activeMs >= minReadMs) {
+        readCompleteSent = true;
+        send('blog_article_read_complete', {
+          max_percent: maxPercent,
+          active_seconds: Math.round(activeMs / 1000),
+          min_read_seconds: Math.round(minReadMs / 1000)
+        });
+      }
+    }
+
+    window.addEventListener('scroll', evaluate, { passive: true });
+    window.addEventListener('resize', evaluate);
+    document.addEventListener('visibilitychange', evaluate);
+    window.addEventListener('pagehide', evaluate);
+    window.setInterval(evaluate, 5000);
+    evaluate();
+  }
+  window.addEventListener('DOMContentLoaded', trackBlogArticleEngagement);
+</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://minicycle.net/blog/hungry-before-period-cravings-bloating-weight/#article","headline":"Hungry before your period? Cravings, bloating and weight gain","description":"More hunger, cravings, bloating and a higher number on the scale are common before a period. Learn why, how long it lasts, what helps, and when to get checked.","image":{"@type":"ImageObject","url":"https://minicycle.net/assets/blog-cycle-patterns-illustration-20260906.jpg","width":1200,"height":675,"caption":"AI-generated gouache illustration. A woman writing in a notebook at a desk by a window."},"datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"en","author":{"@type":"Person","@id":"https://minicycle.net/about/#chanwook-kim","name":"Chanwook Kim","alternateName":"김찬욱","url":"https://minicycle.net/about/","jobTitle":"MiniCycle developer","worksFor":{"@id":"https://minicycle.net/#organization"}},"publisher":{"@type":"Organization","@id":"https://minicycle.net/#organization","name":"MiniCycle","url":"https://minicycle.net/","logo":{"@type":"ImageObject","url":"https://minicycle.net/assets/minicycle-app-icon.png","width":1024,"height":1024}},"isPartOf":{"@id":"https://minicycle.net/#website"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://minicycle.net/blog/hungry-before-period-cravings-bloating-weight/#webpage"}},{"@type":"BreadcrumbList","@id":"https://minicycle.net/blog/hungry-before-period-cravings-bloating-weight/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"MiniCycle","item":"https://minicycle.net/"},{"@type":"ListItem","position":2,"name":"MiniCycle Blog","item":"https://minicycle.net/blog/"},{"@type":"ListItem","position":3,"name":"Hungry before your period? Cravings, bloating and weight gain","item":"https://minicycle.net/blog/hungry-before-period-cravings-bloating-weight/"}]}]}</script>
+        </head>
+          <body class="article-page">
+        <a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../../">
+      <img class="brand-icon" src="../../assets/minicycle-app-icon.png" alt="" width="34" height="34">
+      <span>MiniCycle</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../blog/">Blog</a>
+      <a href="../../support/">Support</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../about/">About</a>
+    </nav>
+    <div class="header-controls">
+      <button class="theme-toggle" type="button" data-theme-toggle data-light-label="Switch to light mode" data-dark-label="Switch to dark mode" aria-label="Toggle color theme">
+        <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>
+        <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.1 15.4A8.2 8.2 0 0 1 8.6 3.9 8.2 8.2 0 1 0 20.1 15.4Z"></path></svg>
+      </button>
+      <a class="language-link" href="../../ko/blog/hungry-before-period-cravings-bloating-weight/" lang="ko" hreflang="ko" aria-label="한국어">한국어</a>
+    </div>
+  </div>
+</header>
+            <main class="page article-page-main" id="main-content">
+              <article class="article" data-language="en" data-content-group="hungry-before-period-cravings-bloating-weight" data-min-read-ms="90000">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="../../">MiniCycle</a></li>
+    <li><a href="../">Blog</a></li>
+    <li aria-current="page">Hungry before your period? Cravings, bloating and weight gain</li>
+  </ol>
+</nav>
+                <header class="article-header">
+                  <div class="article-heading">
+                    <p class="category-pill">Cycle health</p>
+                    <h1>Hungry before your period? Cravings, bloating and weight gain</h1>
+                    <p class="article-meta"><span>Published <time datetime="2026-12-04">December 4, 2026</time></span><span aria-hidden="true">&middot;</span><span>by <a href="../../about/">Chanwook Kim</a>, MiniCycle developer</span><span aria-hidden="true">&middot;</span><span>7 min read</span></p>
+                    <section class="answer-summary" aria-label="At a glance">
+                      <p class="eyebrow">At a glance</p>
+                      <p>Feeling hungrier, craving carbohydrates or sweets, feeling bloated, and seeing a higher number on the scale in the days before a period are all recognised PMS symptoms. A research review found that energy intake tends to be lowest around ovulation and highest in the luteal phase, the stretch between ovulation and your period, and MedlinePlus links premenstrual weight gain to fluid retention. Like other PMS symptoms, these usually ease within a few days after bleeding starts. Regular smaller meals, less salt, sugar, caffeine and alcohol, and regular exercise can help. See a doctor if eating feels out of control, symptoms disrupt daily life, or swelling affects one leg or comes with breathlessness or chest pain.</p>
+                    </section>
+                  </div>
+                  <figure class="article-visual">
+                    <div class="article-visual-frame">
+                      <img class="article-hero" src="../../assets/blog-cycle-patterns-illustration-20260906.jpg" alt="Gouache illustration of a woman writing in a notebook at a desk by a window" width="1200" height="675" loading="eager">
+                    </div>
+                    <figcaption>AI-generated gouache illustration. A woman writing in a notebook at a desk by a window.</figcaption>
+                  </figure>
+                </header>
+                <div class="article-layout">
+                  <div class="article-body">
+        <section class="article-section" aria-labelledby="section-1">
+  <h2 id="section-1">Why am I so hungry before my period?</h2>
+<p>Appetite changes and food cravings are on the PMS symptom lists of the <a class="source-link" href="https://www.nhs.uk/conditions/pre-menstrual-syndrome/">NHS</a>, the <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women&#x27;s Health</a>, and <a class="source-link" href="https://medlineplus.gov/ency/article/001505.htm">MedlinePlus</a>. Korea&#x27;s <a class="source-link" href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6613">National Health Information Portal</a> singles out appetite changes, especially stronger cravings.</p>
+<p>Research points to the hormone shifts of the cycle. A <a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/9221991/">review in Human Reproduction</a> reported that energy intake varies across the menstrual cycle, with a low point around ovulation and a peak in the luteal phase. A number of studies it covered found carbohydrate cravings in the premenstrual phase, particularly in women with PMS, and the authors suggested these swings may run in parallel with cyclical changes in serotonin.</p>
+<p><a class="source-link" href="https://health.clevelandclinic.org/period-cravings">Cleveland Clinic</a> adds that resting energy needs increase before a period, so the body looks for more fuel, and that cravings usually show up in the mid to late luteal phase, about five to 10 days before a period.</p>
+<p>So extra hunger before a period has a physical basis; it is not simply a lack of willpower. It also varies: the lists describe appetite <em>changes</em>, and some people notice less appetite rather than more.</p>
+<p class="article-next-reading">For the full list of PMS symptoms and how long they last, read <a class="source-link" href="https://minicycle.net/blog/pms-symptoms-timing-what-is-normal/">PMS symptoms: when they start and how long PMS lasts</a>.</p>
+</section>
+<section class="article-section" aria-labelledby="section-2">
+  <h2 id="section-2">Why the scale goes up before a period</h2>
+<p>A higher weight before a period is usually tied to bloating and fluid. <a class="source-link" href="https://medlineplus.gov/premenstrualsyndrome.html">MedlinePlus</a> lists &ldquo;bloating and weight gain&rdquo; among the physical symptoms of PMS, and its <a class="source-link" href="https://medlineplus.gov/ency/article/001505.htm">medical encyclopedia</a> describes fluid retention that causes bloating, breast tenderness, and weight gain. Korea&#x27;s <a class="source-link" href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6613">National Health Information Portal</a> also lists swelling (oedema) and weight gain as physical PMS symptoms, and the <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women&#x27;s Health</a> lists bloating or a gassy feeling and swollen or tender breasts.</p>
+<p>Eating more than usual in those days can add to it as well. None of these sources gives a standard number of kilograms or pounds, and it differs between people and between cycles.</p>
+<p><strong>A practical tip if you weigh yourself:</strong> compare readings taken at the same point in your cycle, for example a few days after your period ends, rather than comparing a premenstrual reading with one from mid-cycle. That keeps a temporary premenstrual change from looking like a long-term trend.</p>
+</section>
+<section class="article-section" aria-labelledby="section-3">
+  <h2 id="section-3">When it starts and how long it lasts</h2>
+<p>PMS symptoms appear after ovulation. Korea&#x27;s <a class="source-link" href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6613">National Health Information Portal</a> describes them in the 1 to 2 weeks before a period, and the <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women&#x27;s Health</a> describes a pattern that points to PMS: symptoms in the five days before a period for at least three cycles in a row, ending within four days after the period starts.</p>
+<p>Premenstrual hunger, bloating, and weight gain belong to the same pattern. If they come back before each period and fade in the first days of bleeding, that fits PMS. If they last all month, or your weight keeps rising from one cycle to the next, the cycle is probably not the whole explanation, and it is worth asking a clinician.</p>
+<p class="article-next-reading">For what happens in the luteal phase, see <a class="source-link" href="https://minicycle.net/blog/menstrual-cycle-phases-explained/">The menstrual cycle phases: follicular, ovulation, luteal</a>.</p>
+</section>
+<section class="article-section" aria-labelledby="section-4">
+  <h2 id="section-4">What helps with premenstrual cravings and bloating</h2>
+<p>These steps come from the NHS, the Office on Women&#x27;s Health, MedlinePlus, and Korea&#x27;s National Health Information Portal:</p>
+<ul>
+<li><strong>Eat smaller meals more often.</strong> The <a class="source-link" href="https://www.nhs.uk/conditions/pre-menstrual-syndrome/">NHS</a> suggests frequent smaller meals every 2 to 3 hours. <a class="source-link" href="https://medlineplus.gov/ency/article/001505.htm">MedlinePlus</a> advises not going more than 3 hours between snacks and avoiding overeating, and <a class="source-link" href="https://health.clevelandclinic.org/period-cravings">Cleveland Clinic</a> advises not skipping meals.</li>
+<li><strong>Build meals around whole grains, vegetables, and fruit, and limit salt and sugar,</strong> as MedlinePlus recommends.</li>
+<li><strong>Cut back on salt, sugar, and caffeine in the two weeks before your period.</strong> The <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women&#x27;s Health</a> says this may lessen many PMS symptoms, and <a class="source-link" href="https://medlineplus.gov/premenstrualsyndrome.html">MedlinePlus</a> adds alcohol. Korea&#x27;s <a class="source-link" href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6613">National Health Information Portal</a> also advises less caffeine, salt, and sugar.</li>
+<li><strong>Drink plenty of fluids.</strong> MedlinePlus suggests water or juice instead of soft drinks, alcohol, or caffeinated drinks, saying this helps reduce bloating and fluid retention.</li>
+<li><strong>Keep moving and sleeping.</strong> The Office on Women&#x27;s Health recommends regular aerobic activity throughout the month and about eight hours of sleep a night.</li>
+</ul>
+<p><strong>Supplements and medicines.</strong> The Office on Women&#x27;s Health says studies show calcium can help reduce some PMS symptoms, including fatigue, cravings, and depression, and advises talking to your doctor before taking any supplement. The NHS is more cautious, saying there is not much evidence that supplements work. For marked bloating, the Office on Women&#x27;s Health notes that diuretics (&ldquo;water pills&rdquo;) may reduce bloating and breast tenderness; these are a question for a doctor, not something to start on your own.</p>
+</section>
+<section class="article-section" aria-labelledby="section-5">
+  <h2 id="section-5">When to see a doctor</h2>
+<p><strong>Book an appointment</strong> if premenstrual symptoms affect your daily life or lifestyle changes have not helped, as the <a class="source-link" href="https://www.nhs.uk/conditions/pre-menstrual-syndrome/">NHS</a> advises, and in these situations:</p>
+<ul>
+<li><strong>Eating feels out of control.</strong> The <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome/premenstrual-dysphoric-disorder-pmdd">Office on Women&#x27;s Health</a> lists food cravings or binge eating among the symptoms of PMDD, a more severe premenstrual condition, alongside severe low mood, irritability, or anxiety. <a class="source-link" href="https://health.clevelandclinic.org/period-cravings">Cleveland Clinic</a> advises seeing a provider if cravings are overwhelming, because PMDD, an overactive thyroid, or PCOS can be involved.</li>
+<li><strong>The changes do not follow your cycle,</strong> such as weight that keeps rising across months or swelling that does not ease after your period.</li>
+<li><strong>Pregnancy is possible and your period is late.</strong> The <a class="source-link" href="https://www.nhs.uk/pregnancy/trying-for-a-baby/signs-and-symptoms-that-might-mean-youre-pregnant/">NHS</a> lists food cravings and losing interest in foods among early pregnancy signs, so take a test rather than assuming it is PMS.</li>
+</ul>
+<p><strong>Swelling that needs prompt care.</strong> For swollen ankles, feet, or legs, the <a class="source-link" href="https://www.nhs.uk/conditions/oedema/">NHS</a> advises an urgent GP appointment or NHS 111 if swelling is in one ankle, foot, or leg and you do not know the cause; if it is severe, painful, or starts very suddenly; if the area is red or hot; or if other areas such as your face or tummy are also swollen. It says to call 999 if you are short of breath, your chest feels tight, heavy, or painful, you are coughing up blood, or you feel faint, because these can be signs of a blood clot in the lungs. Outside the UK, call your local emergency number.</p>
+<p class="article-next-reading">If cravings come with severe mood symptoms every month, read <a class="source-link" href="https://minicycle.net/blog/pmdd-vs-pms-symptoms-diagnosis/">PMDD vs PMS: symptoms, diagnosis and when to get help</a>. If you might be pregnant, see <a class="source-link" href="https://minicycle.net/blog/pms-vs-early-pregnancy-symptoms/">PMS vs early pregnancy symptoms</a>.</p>
+</section>
+<section class="article-section" aria-labelledby="section-6">
+  <h2 id="section-6">Tracking hunger and weight across your cycle</h2>
+<p>A few cycles of short notes show whether hunger and bloating really line up with your period, which is useful both for planning and for a doctor. Note the date, whether you are bleeding, how strong the hunger or cravings were, any bloating or swelling, and your weight if you track it.</p>
+<p><strong>Fictional example:</strong> these entries show a format, not a typical pattern.</p>
+<p><strong>November 8:</strong> no bleeding; normal appetite; weight 58.0 kg.</p>
+<p><strong>November 13:</strong> no bleeding; strong sweet cravings in the evening; bloated; jeans tight.</p>
+<p><strong>November 16:</strong> no bleeding; still hungry between meals; weight 59.1 kg.</p>
+<p><strong>November 18:</strong> period started; cravings easing.</p>
+<p><strong>November 24:</strong> no bleeding; appetite back to normal; weight 58.1 kg.</p>
+<p>In this example the higher reading came just before the period and faded after it, the pattern described above. Readings compared on November 8 and 24, both away from the premenstrual days, show no real change.</p>
+<p>In MiniCycle, you can log the days your period starts and ends and tap any calendar date to add a free-text note of up to 999 characters for entries like these. <a class="source-link" href="https://minicycle.net/blog/minicycle-daily-notes-track-symptoms/">Daily notes in MiniCycle</a> shows the steps.</p>
+</section>
+<section class="article-section" aria-labelledby="section-7">
+  <h2 id="section-7">Appetite and weight questions</h2>
+<p><strong>Is it normal to eat more before your period?</strong> Yes. Appetite changes and food cravings are common PMS symptoms, and research has found energy intake tends to peak in the luteal phase.</p>
+<p><strong>Why do I crave sugar and carbs before my period?</strong> Studies have reported carbohydrate cravings in the premenstrual phase, particularly in people with PMS, and researchers have suggested a link with cyclical changes in serotonin. Cleveland Clinic also mentions less stable blood sugar.</p>
+<p><strong>How much weight can you gain before your period?</strong> The NHS, the Office on Women&#x27;s Health, and MedlinePlus do not give a standard amount. The gain is linked to bloating and fluid retention and varies between people and cycles.</p>
+<p><strong>When does period bloating go away?</strong> Like other PMS symptoms, it usually eases within a few days after your period starts. Bloating that lasts all month or keeps getting worse is worth checking with a doctor.</p>
+<p><strong>I lose my appetite before my period. Is that normal?</strong> PMS lists describe appetite changes in either direction, so it can be part of the same pattern. If you are eating much less than usual for long stretches or losing weight without trying, talk to a clinician.</p>
+</section>
+                    <section class="callout" aria-labelledby="try-minicycle">
+                      <img class="callout-mark" src="../../assets/minicycle-app-icon.png" alt="" width="42" height="42" loading="lazy">
+                      <div class="callout-copy">
+                        <p class="eyebrow">MiniCycle for iPhone</p>
+                        <h2 id="try-minicycle">Try MiniCycle</h2>
+                        <p>MiniCycle is built for a clean iPhone period calendar, local records, simple statistics, and a home screen widget.</p>
+                      </div>
+                      <a class="button" href="https://apps.apple.com/us/app/mini-cycle/id6760011450?pt=117277509&amp;ct=web-download-link&amp;mt=8" data-language="en" data-placement="blog_article_callout" data-content-group="hungry-before-period-cravings-bloating-weight" onclick="trackAppStoreClick(this)">View on the App Store</a>
+                    </section>
+                    <section class="author-card" aria-labelledby="author-title">
+                      <img class="author-mark" src="../../assets/minicycle-app-icon.png" alt="" width="54" height="54" loading="lazy">
+                      <div>
+                        <p class="eyebrow">Author</p>
+                        <h2 id="author-title"><a href="../../about/">Chanwook Kim</a></h2>
+                        <p>Chanwook Kim builds MiniCycle and documents how the app works. Health guides are grounded in the cited sources and do not imply medical credentials or clinician review.</p>
+                      </div>
+                    </section>
+                    <section class="references-section" aria-labelledby="references-title">
+                      <p class="eyebrow">MiniCycle editorial</p>
+                      <h2 id="references-title">References</h2>
+                      <ul class="references">
+        <li><a href="https://www.nhs.uk/conditions/pre-menstrual-syndrome/">NHS. PMS (premenstrual syndrome).</a></li>
+<li><a href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women&#x27;s Health. Premenstrual syndrome (PMS).</a></li>
+<li><a href="https://medlineplus.gov/ency/article/001505.htm">MedlinePlus. Premenstrual syndrome (Medical Encyclopedia).</a></li>
+<li><a href="https://medlineplus.gov/premenstrualsyndrome.html">MedlinePlus. Premenstrual Syndrome (health topic).</a></li>
+<li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6613">Korea Disease Control and Prevention Agency, National Health Information Portal. Irregular menstrual cycles and premenstrual syndrome (in Korean).</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/9221991/">Dye L, Blundell JE. Menstrual cycle and appetite control: implications for weight regulation. Human Reproduction. 1997;12(6):1142-51.</a></li>
+<li><a href="https://health.clevelandclinic.org/period-cravings">Cleveland Clinic. Understanding Your Period Cravings.</a></li>
+<li><a href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome/premenstrual-dysphoric-disorder-pmdd">Office on Women&#x27;s Health. Premenstrual dysphoric disorder (PMDD).</a></li>
+<li><a href="https://www.nhs.uk/conditions/oedema/">NHS. Swollen ankles, feet and legs (oedema).</a></li>
+<li><a href="https://www.nhs.uk/pregnancy/trying-for-a-baby/signs-and-symptoms-that-might-mean-youre-pregnant/">NHS. Signs and symptoms that might mean you&#x27;re pregnant.</a></li>
+                      </ul>
+                      <div class="editorial-note">
+                        <h3>About this article</h3>
+                        <p>App details are checked against MiniCycle's current behavior. Health information is summarized from the linked clinical and public-health sources and is educational, not a diagnosis or a substitute for medical care. <a href="../../about/">Read the editorial approach</a>.</p>
+                      </div>
+                    </section>
+                  </div>
+                  <aside class="article-sidebar">
+                    <nav class="article-toc" aria-label="On this page">
+                      <p class="toc-title">On this page</p>
+                      <ol>
+        <li><a href="#section-1">Why am I so hungry before my period?</a></li>
+<li><a href="#section-2">Why the scale goes up before a period</a></li>
+<li><a href="#section-3">When it starts and how long it lasts</a></li>
+<li><a href="#section-4">What helps with premenstrual cravings and bloating</a></li>
+<li><a href="#section-5">When to see a doctor</a></li>
+<li><a href="#section-6">Tracking hunger and weight across your cycle</a></li>
+<li><a href="#section-7">Appetite and weight questions</a></li>
+                      </ol>
+                    </nav>
+                  </aside>
+                </div>
+              </article>
+              <section class="related-section" aria-labelledby="related-title">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Keep exploring</p>
+                    <h2 id="related-title">More guides you may like</h2>
+                  </div>
+                  <a class="text-link section-link" href="../">All guides<span aria-hidden="true">&nbsp;&rarr;</span></a>
+                </div>
+                <div class="post-grid related-grid">
+        <article class="post-card related-card" data-guide-card data-topic="cycle" data-search-value="cycle health pms symptoms: when they start and how long pms lasts what pms is, common physical and emotional symptoms, when pms starts after ovulation and how long it lasts, plus signs of pmdd and when to see a doctor.">
+  <img class="post-card-image" src="../../assets/blog-symptom-notes-editorial-20260906.jpg" alt="A woman sitting beside a bed and writing symptom notes, gouache illustration" width="1200" height="675" loading="lazy">
+  <div class="post-card-topline">
+    <p class="category-pill">Cycle health</p>
+    <span class="card-accent" aria-hidden="true"></span>
+  </div>
+  <h3><a href="../pms-symptoms-timing-what-is-normal/">PMS symptoms: when they start and how long PMS lasts</a></h3>
+  <p class="post-description">What PMS is, common physical and emotional symptoms, when PMS starts after ovulation and how long it lasts, plus signs of PMDD and when to see a doctor.</p>
+  <div class="post-card-footer">
+    <p class="post-meta"><time datetime="2026-06-18">2026.06.18</time><span aria-hidden="true">&middot;</span>8 min read</p>
+    <span class="text-link" aria-hidden="true">Read guide<span>&nbsp;&rarr;</span></span>
+  </div>
+</article>
+<article class="post-card related-card" data-guide-card data-topic="cycle" data-search-value="cycle health pmdd vs pms: symptoms, diagnosis and when to get help pmdd is a rarer, more severe form of premenstrual symptoms. compare it with pms, see how it is diagnosed and treated, and know when to get urgent help.">
+  <img class="post-card-image" src="../../assets/blog-doctor-notes-editorial-20260906.jpg" alt="A woman discussing an open notebook with a clinician, gouache illustration" width="1200" height="675" loading="lazy">
+  <div class="post-card-topline">
+    <p class="category-pill">Cycle health</p>
+    <span class="card-accent" aria-hidden="true"></span>
+  </div>
+  <h3><a href="../pmdd-vs-pms-symptoms-diagnosis/">PMDD vs PMS: symptoms, diagnosis and when to get help</a></h3>
+  <p class="post-description">PMDD is a rarer, more severe form of premenstrual symptoms. Compare it with PMS, see how it is diagnosed and treated, and know when to get urgent help.</p>
+  <div class="post-card-footer">
+    <p class="post-meta"><time datetime="2026-12-04">2026.12.04</time><span aria-hidden="true">&middot;</span>8 min read</p>
+    <span class="text-link" aria-hidden="true">Read guide<span>&nbsp;&rarr;</span></span>
+  </div>
+</article>
+<article class="post-card related-card" data-guide-card data-topic="cycle" data-search-value="cycle health diarrhea or constipation around your period: what can help? bowel habits can change before or during a period. learn how to manage mild diarrhea or constipation and recognize symptoms that need medical attention.">
+  <img class="post-card-image" src="../../assets/blog-period-digestive-illustration-20260906.jpg" alt="Gouache illustration of a woman resting on a sofa with a hand on her lower abdomen" width="1200" height="675" loading="lazy">
+  <div class="post-card-topline">
+    <p class="category-pill">Cycle health</p>
+    <span class="card-accent" aria-hidden="true"></span>
+  </div>
+  <h3><a href="../diarrhea-constipation-around-period/">Diarrhea or constipation around your period: what can help?</a></h3>
+  <p class="post-description">Bowel habits can change before or during a period. Learn how to manage mild diarrhea or constipation and recognize symptoms that need medical attention.</p>
+  <div class="post-card-footer">
+    <p class="post-meta"><time datetime="2026-09-06">2026.09.06</time><span aria-hidden="true">&middot;</span>3 min read</p>
+    <span class="text-link" aria-hidden="true">Read guide<span>&nbsp;&rarr;</span></span>
+  </div>
+</article>
+                </div>
+              </section>
+            </main>
+        <footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../">
+        <img class="brand-icon" src="../../assets/minicycle-app-icon.png" alt="" width="34" height="34" loading="lazy">
+        <span>MiniCycle</span>
+      </a>
+      <p>A quieter, more private way to understand your cycle.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="../../blog/">Blog</a>
+      <a href="../../support/">Support</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../about/">About</a>
+    </nav>
+    <p class="copyright">&copy; 2026 MiniCycle. Built thoughtfully for iPhone.</p>
+  </div>
+</footer>
+          </body>
+        </html>
