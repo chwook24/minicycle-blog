@@ -1,0 +1,468 @@
+        <!doctype html>
+        <html lang="en">
+                <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="color-scheme" content="light dark">
+          <meta name="theme-color" content="#fbf8fa" data-theme-color>
+          <title>PMDD vs PMS: symptoms, diagnosis and when to get help</title>
+          <meta name="description" content="PMDD is a rarer, more severe form of premenstrual symptoms. Compare it with PMS, see how it is diagnosed and treated, and know when to get urgent help.">
+          <link rel="canonical" href="https://minicycle.net/blog/pmdd-vs-pms-symptoms-diagnosis/">
+            <link rel="alternate" hreflang="en" href="https://minicycle.net/blog/pmdd-vs-pms-symptoms-diagnosis/">
+    <link rel="alternate" hreflang="ko" href="https://minicycle.net/ko/blog/pmdd-vs-pms-symptoms-diagnosis/">
+    <link rel="alternate" hreflang="x-default" href="https://minicycle.net/blog/pmdd-vs-pms-symptoms-diagnosis/">
+          <link rel="alternate" type="application/rss+xml" title="MiniCycle Blog" href="https://minicycle.net/feed.xml">
+          <meta property="og:type" content="article">
+          <meta property="og:site_name" content="MiniCycle">
+          <meta property="og:locale" content="en_US">
+          <meta property="og:locale:alternate" content="ko_KR">
+          <meta property="og:title" content="PMDD vs PMS: symptoms, diagnosis and when to get help">
+          <meta property="og:description" content="PMDD is a rarer, more severe form of premenstrual symptoms. Compare it with PMS, see how it is diagnosed and treated, and know when to get urgent help.">
+          <meta property="og:url" content="https://minicycle.net/blog/pmdd-vs-pms-symptoms-diagnosis/">
+          <meta property="og:image" content="https://minicycle.net/assets/blog-doctor-notes-editorial-20260906.jpg">
+          <meta property="og:image:type" content="image/jpeg">
+          <meta property="og:image:alt" content="A woman discussing an open notebook with a clinician, gouache illustration">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:title" content="PMDD vs PMS: symptoms, diagnosis and when to get help">
+          <meta name="twitter:description" content="PMDD is a rarer, more severe form of premenstrual symptoms. Compare it with PMS, see how it is diagnosed and treated, and know when to get urgent help.">
+          <meta name="twitter:image" content="https://minicycle.net/assets/blog-doctor-notes-editorial-20260906.jpg">
+          <meta name="twitter:image:alt" content="A woman discussing an open notebook with a clinician, gouache illustration">
+            <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+        <script>
+  (() => {
+    const storageKey = 'minicycle-theme';
+    const root = document.documentElement;
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    root.classList.add('js');
+
+    function storedTheme() {
+      try {
+        const value = window.localStorage.getItem(storageKey);
+        return value === 'light' || value === 'dark' ? value : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function currentTheme() {
+      return root.dataset.theme || (systemTheme.matches ? 'dark' : 'light');
+    }
+
+    function updateThemeUI() {
+      const dark = currentTheme() === 'dark';
+      const themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) themeColor.setAttribute('content', dark ? '#121014' : '#fbf8fa');
+      const toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+      const label = dark
+        ? toggle.dataset.lightLabel
+        : toggle.dataset.darkLabel;
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
+    }
+
+    const savedTheme = storedTheme();
+    if (savedTheme) root.dataset.theme = savedTheme;
+    updateThemeUI();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+      updateThemeUI();
+      toggle.addEventListener('click', () => {
+        const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = nextTheme;
+        try {
+          window.localStorage.setItem(storageKey, nextTheme);
+        } catch (_) {
+          // The selected theme still applies for this page when storage is unavailable.
+        }
+        updateThemeUI();
+      });
+      if (typeof systemTheme.addEventListener === 'function') {
+        systemTheme.addEventListener('change', () => {
+          if (!root.dataset.theme) updateThemeUI();
+        });
+      }
+      window.addEventListener('storage', (event) => {
+        if (event.key !== storageKey) return;
+        if (event.newValue === 'light' || event.newValue === 'dark') {
+          root.dataset.theme = event.newValue;
+        } else {
+          delete root.dataset.theme;
+        }
+        updateThemeUI();
+      });
+    });
+  })();
+</script>
+
+          <link rel="stylesheet" href="../../styles.css?v=20261203-1">
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-EVWW34DFGG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EVWW34DFGG');
+  function trackAppStoreClick(link) {
+    if (typeof gtag !== 'function') return true;
+    gtag('event', 'app_store_click', {
+      link_url: link.href,
+      link_text: link.textContent.trim(),
+      language: link.dataset.language,
+      placement: link.dataset.placement,
+      content_group: link.dataset.contentGroup || '',
+      transport_type: 'beacon'
+    });
+    return true;
+  }
+  function trackBlogArticleEngagement() {
+    const article = document.querySelector('article.article[data-content-group]');
+    if (!article || typeof gtag !== 'function') return;
+
+    const progressThresholds = [50, 75, 90];
+    const sentProgress = new Set();
+    const minReadMs = Number(article.dataset.minReadMs || 30000);
+    let maxPercent = 0;
+    let readCompleteSent = false;
+    let activeMs = 0;
+    let lastTick = Date.now();
+    let wasActive = !document.hidden && document.hasFocus();
+
+    function recordActiveTime() {
+      const now = Date.now();
+      if (wasActive) activeMs += now - lastTick;
+      lastTick = now;
+      wasActive = !document.hidden && document.hasFocus();
+    }
+
+    function articlePercent() {
+      const articleTop = article.getBoundingClientRect().top + window.scrollY;
+      const articleHeight = Math.max(article.offsetHeight, 1);
+      const viewportBottom = window.scrollY + window.innerHeight;
+      return Math.max(0, Math.min(100, Math.floor(((viewportBottom - articleTop) / articleHeight) * 100)));
+    }
+
+    function send(eventName, params) {
+      gtag('event', eventName, Object.assign({
+        language: article.dataset.language,
+        content_group: article.dataset.contentGroup,
+        article_path: window.location.pathname,
+        transport_type: 'beacon'
+      }, params));
+    }
+
+    function evaluate() {
+      recordActiveTime();
+      maxPercent = Math.max(maxPercent, articlePercent());
+
+      progressThresholds.forEach((threshold) => {
+        if (maxPercent >= threshold && !sentProgress.has(threshold)) {
+          sentProgress.add(threshold);
+          send('blog_article_progress', {
+            scroll_percent: threshold,
+            active_seconds: Math.round(activeMs / 1000)
+          });
+        }
+      });
+
+      if (!readCompleteSent && maxPercent >= 90 && activeMs >= minReadMs) {
+        readCompleteSent = true;
+        send('blog_article_read_complete', {
+          max_percent: maxPercent,
+          active_seconds: Math.round(activeMs / 1000),
+          min_read_seconds: Math.round(minReadMs / 1000)
+        });
+      }
+    }
+
+    window.addEventListener('scroll', evaluate, { passive: true });
+    window.addEventListener('resize', evaluate);
+    document.addEventListener('visibilitychange', evaluate);
+    window.addEventListener('pagehide', evaluate);
+    window.setInterval(evaluate, 5000);
+    evaluate();
+  }
+  window.addEventListener('DOMContentLoaded', trackBlogArticleEngagement);
+</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://minicycle.net/blog/pmdd-vs-pms-symptoms-diagnosis/#article","headline":"PMDD vs PMS: symptoms, diagnosis and when to get help","description":"PMDD is a rarer, more severe form of premenstrual symptoms. Compare it with PMS, see how it is diagnosed and treated, and know when to get urgent help.","image":{"@type":"ImageObject","url":"https://minicycle.net/assets/blog-doctor-notes-editorial-20260906.jpg","width":1200,"height":675,"caption":"AI-generated gouache illustration. A woman discussing an open notebook with a clinician."},"datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"en","author":{"@type":"Person","@id":"https://minicycle.net/about/#chanwook-kim","name":"Chanwook Kim","alternateName":"김찬욱","url":"https://minicycle.net/about/","jobTitle":"MiniCycle developer","worksFor":{"@id":"https://minicycle.net/#organization"}},"publisher":{"@type":"Organization","@id":"https://minicycle.net/#organization","name":"MiniCycle","url":"https://minicycle.net/","logo":{"@type":"ImageObject","url":"https://minicycle.net/assets/minicycle-app-icon.png","width":1024,"height":1024}},"isPartOf":{"@id":"https://minicycle.net/#website"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://minicycle.net/blog/pmdd-vs-pms-symptoms-diagnosis/#webpage"}},{"@type":"BreadcrumbList","@id":"https://minicycle.net/blog/pmdd-vs-pms-symptoms-diagnosis/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"MiniCycle","item":"https://minicycle.net/"},{"@type":"ListItem","position":2,"name":"MiniCycle Blog","item":"https://minicycle.net/blog/"},{"@type":"ListItem","position":3,"name":"PMDD vs PMS: symptoms, diagnosis and when to get help","item":"https://minicycle.net/blog/pmdd-vs-pms-symptoms-diagnosis/"}]}]}</script>
+        </head>
+          <body class="article-page">
+        <a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../../">
+      <img class="brand-icon" src="../../assets/minicycle-app-icon.png" alt="" width="34" height="34">
+      <span>MiniCycle</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../blog/">Blog</a>
+      <a href="../../support/">Support</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../about/">About</a>
+    </nav>
+    <div class="header-controls">
+      <button class="theme-toggle" type="button" data-theme-toggle data-light-label="Switch to light mode" data-dark-label="Switch to dark mode" aria-label="Toggle color theme">
+        <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>
+        <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.1 15.4A8.2 8.2 0 0 1 8.6 3.9 8.2 8.2 0 1 0 20.1 15.4Z"></path></svg>
+      </button>
+      <a class="language-link" href="../../ko/blog/pmdd-vs-pms-symptoms-diagnosis/" lang="ko" hreflang="ko" aria-label="한국어">한국어</a>
+    </div>
+  </div>
+</header>
+            <main class="page article-page-main" id="main-content">
+              <article class="article" data-language="en" data-content-group="pmdd-vs-pms-symptoms-diagnosis" data-min-read-ms="90000">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="../../">MiniCycle</a></li>
+    <li><a href="../">Blog</a></li>
+    <li aria-current="page">PMDD vs PMS: symptoms, diagnosis and when to get help</li>
+  </ol>
+</nav>
+                <header class="article-header">
+                  <div class="article-heading">
+                    <p class="category-pill">Cycle health</p>
+                    <h1>PMDD vs PMS: symptoms, diagnosis and when to get help</h1>
+                    <p class="article-meta"><span>Published <time datetime="2026-12-04">December 4, 2026</time></span><span aria-hidden="true">&middot;</span><span>by <a href="../../about/">Chanwook Kim</a>, MiniCycle developer</span><span aria-hidden="true">&middot;</span><span>8 min read</span></p>
+                    <section class="answer-summary" aria-label="At a glance">
+                      <p class="eyebrow">At a glance</p>
+                      <p>PMDD (premenstrual dysphoric disorder) follows the same timing as PMS: symptoms start in the week or two before a period and ease within a few days after it starts. The difference is severity. PMDD brings severe depression, irritability, anxiety, or tension that can disrupt work, school, and relationships, and the Office on Women&#x27;s Health says it affects up to 5% of women of childbearing age. There is no lab test; a clinician diagnoses it from your symptoms, usually with a diary kept over at least 2 cycles, and treatments such as SSRIs, hormonal options, and CBT can help. If you have thoughts of suicide or harming yourself, get urgent help now rather than waiting for an appointment.</p>
+                    </section>
+                  </div>
+                  <figure class="article-visual">
+                    <div class="article-visual-frame">
+                      <img class="article-hero" src="../../assets/blog-doctor-notes-editorial-20260906.jpg" alt="A woman discussing an open notebook with a clinician, gouache illustration" width="1200" height="675" loading="eager">
+                    </div>
+                    <figcaption>AI-generated gouache illustration. A woman discussing an open notebook with a clinician.</figcaption>
+                  </figure>
+                </header>
+                <div class="article-layout">
+                  <div class="article-body">
+        <section class="article-section" aria-labelledby="section-1">
+  <h2 id="section-1">What is PMDD, and how is it different from PMS?</h2>
+<p>The <a class="source-link" href="https://www.nhs.uk/conditions/pmdd-premenstrual-dysphoric-disorder/">NHS</a> describes PMDD as a condition that causes severe emotional and physical symptoms, and says it can affect anyone who has periods. <a class="source-link" href="https://medlineplus.gov/ency/article/007193.htm">MedlinePlus</a> says PMDD symptoms are similar to those of PMS but are very often more severe and debilitating.</p>
+<p>The two share their timing, and many symptoms. What separates them is how intense the symptoms are, how much mood symptoms dominate, and how much they get in the way of daily life:</p>
+<ul>
+<li><strong>How common.</strong> PMS is very common: the <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women&#x27;s Health</a> says over 90% of women report some premenstrual symptoms. The <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome/premenstrual-dysphoric-disorder-pmdd">Office on Women&#x27;s Health</a> says PMDD affects up to 5% of women of childbearing age.</li>
+<li><strong>What stands out.</strong> PMS can be mostly physical, such as bloating or sore breasts. PMDD centres on severe depression, irritability, and tension, and a diagnosis requires at least one mood-related symptom.</li>
+<li><strong>Effect on life.</strong> PMS is often uncomfortable but manageable. With PMDD, symptoms are severe enough that the Office on Women&#x27;s Health says some women should see a doctor or nurse about treatment.</li>
+</ul>
+<p>The exact cause is not known. The NHS says PMDD may be caused by increased sensitivity to the natural hormone changes of the menstrual cycle, and the Office on Women&#x27;s Health notes that many women with PMDD may also have anxiety or depression.</p>
+<p class="article-next-reading">For ordinary PMS, including how many days it usually lasts, read <a class="source-link" href="https://minicycle.net/blog/pms-symptoms-timing-what-is-normal/">PMS symptoms: when they start and how long PMS lasts</a>.</p>
+</section>
+<section class="article-section" aria-labelledby="section-2">
+  <h2 id="section-2">PMDD symptoms</h2>
+<p>The <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome/premenstrual-dysphoric-disorder-pmdd">Office on Women&#x27;s Health</a> lists these symptoms of PMDD:</p>
+<ul>
+<li>Lasting irritability or anger that may affect other people</li>
+<li>Feelings of sadness or despair, or even thoughts of suicide</li>
+<li>Feelings of tension or anxiety</li>
+<li>Panic attacks</li>
+<li>Mood swings or crying often</li>
+<li>Lack of interest in daily activities and relationships</li>
+<li>Trouble thinking or focusing</li>
+<li>Tiredness or low energy</li>
+<li>Food cravings or binge eating</li>
+<li>Trouble sleeping</li>
+<li>Feeling out of control</li>
+<li>Physical symptoms, such as cramps, bloating, breast tenderness, headaches, and joint or muscle pain</li>
+</ul>
+<p>The <a class="source-link" href="https://www.nhs.uk/conditions/pmdd-premenstrual-dysphoric-disorder/">NHS</a> groups similar symptoms into emotional ones, such as feeling depressed, hopeless, anxious, angry, overwhelmed, or out of control, and physical ones, such as breast tenderness, joint and muscle pain, tiredness, sleep problems, and bloating.</p>
+<p>Many of these also appear on PMS lists. A single bad week before a period does not mean PMDD; the pattern, the number of symptoms, and how severe they are matter.</p>
+</section>
+<section class="article-section" aria-labelledby="section-3">
+  <h2 id="section-3">When PMDD symptoms start and when they ease</h2>
+<p>The <a class="source-link" href="https://www.nhs.uk/conditions/pmdd-premenstrual-dysphoric-disorder/">NHS</a> says PMDD symptoms usually start around 1 or 2 weeks before each period and usually improve a few days after the period starts. The <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome/premenstrual-dysphoric-disorder-pmdd">Office on Women&#x27;s Health</a> says they usually go away two to three days after a period starts, and <a class="source-link" href="https://medlineplus.gov/ency/article/007193.htm">MedlinePlus</a> says they most often get better within a few days after bleeding begins.</p>
+<p>That rhythm is the key feature. Symptoms that come back in the second half of every cycle and lift soon after bleeding starts fit PMDD or PMS. Symptoms that carry on through the whole month point to something else, or to another condition that worsens before a period, and are worth describing to a clinician just as they are.</p>
+<p>The luteal phase, the part of the cycle after ovulation, is when these symptoms appear. <a class="source-link" href="https://minicycle.net/blog/menstrual-cycle-phases-explained/">The menstrual cycle phases</a> explains what happens in each part of the cycle.</p>
+</section>
+<section class="article-section" aria-labelledby="section-4">
+  <h2 id="section-4">How PMDD is diagnosed, and why a self-test is not enough</h2>
+<p>No physical exam or lab test can diagnose PMDD, according to <a class="source-link" href="https://medlineplus.gov/ency/article/007193.htm">MedlinePlus</a>. A clinician diagnoses it from your history and a record of your symptoms:</p>
+<ul>
+<li><strong>Number and type of symptoms.</strong> The <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome/premenstrual-dysphoric-disorder-pmdd">Office on Women&#x27;s Health</a> says you must have five or more PMDD symptoms, including one mood-related symptom, to be diagnosed with PMDD.</li>
+<li><strong>Timing over time.</strong> The <a class="source-link" href="https://www.nhs.uk/conditions/pmdd-premenstrual-dysphoric-disorder/">NHS</a> says a GP may diagnose PMDD if your symptoms happen every month, around 1 or 2 weeks before your period, and you have been having symptoms for at least 2 months. It suggests keeping a diary of your symptoms for at least 2 menstrual cycles to share with your GP.</li>
+<li><strong>Ruling out other causes.</strong> MedlinePlus says the assessment can include a complete history, a physical exam including a pelvic exam, thyroid testing, and a psychiatric evaluation.</li>
+</ul>
+<p>Online &ldquo;PMDD tests&rdquo; can help you notice which symptoms you have, but counting symptoms is only part of the picture. Use the list above to decide what to record each day, and let a clinician weigh the pattern alongside other possible causes such as depression or anxiety.</p>
+</section>
+<section class="article-section" aria-labelledby="section-5">
+  <h2 id="section-5">Treatment and self-help for PMDD</h2>
+<p>The <a class="source-link" href="https://www.nhs.uk/conditions/pmdd-premenstrual-dysphoric-disorder/">NHS</a> lists these treatments:</p>
+<ul>
+<li>medicines for anxiety or depression, usually a type of antidepressant called an SSRI</li>
+<li>painkillers or anti-inflammatory medicine, such as ibuprofen or naproxen, for joint or muscle aches</li>
+<li>hormonal treatments, such as the combined contraceptive pill</li>
+<li>talking therapies, such as cognitive behavioural therapy (CBT)</li>
+</ul>
+<p>The NHS adds that if these have not helped, surgery that stops periods may be considered, and that it is not suitable if you want to get pregnant.</p>
+<p>The <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome/premenstrual-dysphoric-disorder-pmdd">Office on Women&#x27;s Health</a> says the US FDA has approved three SSRIs for PMDD (sertraline, fluoxetine, and paroxetine HCl) and a birth control pill containing drospirenone and ethinyl estradiol. <a class="source-link" href="https://medlineplus.gov/ency/article/007193.htm">MedlinePlus</a> notes that SSRIs can be taken in the second part of the cycle up until a period starts, and that CBT can be used with or instead of antidepressants. Which option suits you, and how to take it, is a decision to make with a clinician.</p>
+<p><strong>Self-help.</strong> The NHS suggests regular exercise, a balanced diet with smaller meals every 2 to 3 hours, plenty of sleep, mindfulness, painkillers such as ibuprofen or paracetamol for pain, trying to quit smoking, and drinking less alcohol. The Office on Women&#x27;s Health adds that cutting back on salty and sugary foods may relieve some symptoms. On supplements, MedlinePlus says most studies have shown vitamin B6, calcium, and magnesium are not helpful for PMDD.</p>
+<p>MedlinePlus says that after proper diagnosis and treatment, most women with PMDD find their symptoms go away or drop to tolerable levels.</p>
+</section>
+<section class="article-section" aria-labelledby="section-6">
+  <h2 id="section-6">When to get help, and when it is urgent</h2>
+<p><strong>Get urgent help now if you are thinking about suicide or harming yourself.</strong> The <a class="source-link" href="https://www.nhs.uk/conditions/pre-menstrual-syndrome/">NHS</a> says to call 999 or go to A&amp;E if you have PMDD symptoms and feel suicidal, and <a class="source-link" href="https://medlineplus.gov/ency/article/007193.htm">MedlinePlus</a> says not to delay. Wherever you are, you can call your local emergency number. Crisis lines are also available:</p>
+<ul>
+<li><strong>United States:</strong> call or text 988 (988 Suicide and Crisis Lifeline), listed by MedlinePlus.</li>
+<li><strong>United Kingdom:</strong> call Samaritans free on 116 123, listed by the <a class="source-link" href="https://www.nhs.uk/conditions/pmdd-premenstrual-dysphoric-disorder/">NHS</a>.</li>
+<li><strong>South Korea:</strong> call 109, the suicide prevention line that the <a class="source-link" href="https://www.korea.kr/news/policyNewsView.do?newsId=148954797">Korean government</a> says runs 24 hours a day.</li>
+</ul>
+<p>MedlinePlus notes that some women with PMDD have suicidal thoughts, and that suicide in women with depression is more likely in the second half of the menstrual cycle. If these thoughts return each month, tell a clinician about that pattern too.</p>
+<p><strong>Book an appointment</strong> if you think you might have PMDD, which the NHS says is reason enough to see a GP, or if symptoms do not improve with self-care or interfere with daily life, as MedlinePlus advises. Korea&#x27;s <a class="source-link" href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6613">National Health Information Portal</a> says that when premenstrual symptoms are severe, it is important to consult an obstetrician-gynecologist. You do not need a finished diary before you ask for help.</p>
+<p class="article-next-reading">For what to bring to the appointment, see <a class="source-link" href="https://minicycle.net/blog/what-to-tell-doctor-about-your-period/">What to tell your doctor about your period</a>.</p>
+</section>
+<section class="article-section" aria-labelledby="section-7">
+  <h2 id="section-7">What to record before an appointment</h2>
+<p>Because PMDD is defined by timing, dated notes are the most useful thing you can bring. Each day, write down:</p>
+<ul>
+<li>whether you are bleeding, and the day your period started</li>
+<li>each symptom you are watching, rated the same way each time (for example none, mild, moderate, severe)</li>
+<li>what it affected: work, school, sleep, or relationships</li>
+<li>anything you tried, and whether it helped</li>
+</ul>
+<p>On days with no symptoms, write &ldquo;none&rdquo; rather than leaving a gap. The symptom-free days are what show the cyclical pattern.</p>
+<p><strong>Fictional example:</strong> these entries show a format, not a pattern that proves PMDD.</p>
+<p><strong>November 10:</strong> no bleeding; irritability severe, low mood moderate, anxious; argued with a partner and cancelled plans.</p>
+<p><strong>November 14:</strong> no bleeding; low mood severe, crying, could not focus at work; went home early.</p>
+<p><strong>November 17:</strong> period started; low mood moderate.</p>
+<p><strong>November 20:</strong> bleeding lighter; mood none, irritability none; normal day.</p>
+<p><strong>November 28:</strong> no bleeding; no symptoms.</p>
+<p>In MiniCycle, you can log the days your period starts and ends and tap any calendar date to add a free-text note of up to 999 characters, which keeps these entries next to your period dates. MiniCycle&#x27;s predicted dates are estimates and cannot diagnose PMDD. <a class="source-link" href="https://minicycle.net/blog/minicycle-daily-notes-track-symptoms/">Daily notes in MiniCycle</a> shows the steps.</p>
+</section>
+<section class="article-section" aria-labelledby="section-8">
+  <h2 id="section-8">PMDD questions</h2>
+<p><strong>What is the difference between PMDD and PMS?</strong> Both happen in the week or two before a period and ease after it starts. PMDD is much less common, centres on severe mood symptoms, and disrupts daily life; the Office on Women&#x27;s Health describes it as similar to PMS but more serious.</p>
+<p><strong>How common is PMDD?</strong> The Office on Women&#x27;s Health says it affects up to 5% of women of childbearing age.</p>
+<p><strong>Can I test myself for PMDD?</strong> A checklist can show which symptoms to track, but there is no lab test, and a diagnosis needs a clinician to look at your symptoms across at least 2 cycles and consider other causes.</p>
+<p><strong>Can birth control help PMDD?</strong> It can for some people. The NHS lists hormonal treatments such as the combined pill, and the Office on Women&#x27;s Health says a pill containing drospirenone and ethinyl estradiol is FDA-approved for PMDD. A clinician can say whether it suits you.</p>
+<p><strong>Do supplements help PMDD?</strong> MedlinePlus says most studies have shown vitamin B6, calcium, and magnesium are not helpful for PMDD. Talk to a clinician before relying on them.</p>
+<p><strong>I already have depression. Can it get worse before my period?</strong> The Office on Women&#x27;s Health notes that many women with PMDD also have anxiety or depression, and other conditions can worsen before a period. Tell your clinician when symptoms are worse and whether they ever fully lift.</p>
+</section>
+                    <section class="callout" aria-labelledby="try-minicycle">
+                      <img class="callout-mark" src="../../assets/minicycle-app-icon.png" alt="" width="42" height="42" loading="lazy">
+                      <div class="callout-copy">
+                        <p class="eyebrow">MiniCycle for iPhone</p>
+                        <h2 id="try-minicycle">Try MiniCycle</h2>
+                        <p>MiniCycle is built for a clean iPhone period calendar, local records, simple statistics, and a home screen widget.</p>
+                      </div>
+                      <a class="button" href="https://apps.apple.com/us/app/mini-cycle/id6760011450?pt=117277509&amp;ct=web-download-link&amp;mt=8" data-language="en" data-placement="blog_article_callout" data-content-group="pmdd-vs-pms-symptoms-diagnosis" onclick="trackAppStoreClick(this)">View on the App Store</a>
+                    </section>
+                    <section class="author-card" aria-labelledby="author-title">
+                      <img class="author-mark" src="../../assets/minicycle-app-icon.png" alt="" width="54" height="54" loading="lazy">
+                      <div>
+                        <p class="eyebrow">Author</p>
+                        <h2 id="author-title"><a href="../../about/">Chanwook Kim</a></h2>
+                        <p>Chanwook Kim builds MiniCycle and documents how the app works. Health guides are grounded in the cited sources and do not imply medical credentials or clinician review.</p>
+                      </div>
+                    </section>
+                    <section class="references-section" aria-labelledby="references-title">
+                      <p class="eyebrow">MiniCycle editorial</p>
+                      <h2 id="references-title">References</h2>
+                      <ul class="references">
+        <li><a href="https://www.nhs.uk/conditions/pmdd-premenstrual-dysphoric-disorder/">NHS. PMDD (premenstrual dysphoric disorder).</a></li>
+<li><a href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome/premenstrual-dysphoric-disorder-pmdd">Office on Women&#x27;s Health. Premenstrual dysphoric disorder (PMDD).</a></li>
+<li><a href="https://medlineplus.gov/ency/article/007193.htm">MedlinePlus. Premenstrual dysphoric disorder.</a></li>
+<li><a href="https://www.nhs.uk/conditions/pre-menstrual-syndrome/">NHS. PMS (premenstrual syndrome).</a></li>
+<li><a href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women&#x27;s Health. Premenstrual syndrome (PMS).</a></li>
+<li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6613">Korea Disease Control and Prevention Agency, National Health Information Portal. Irregular menstrual cycles and premenstrual syndrome (in Korean).</a></li>
+<li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148954797">Korea Policy Briefing. Call 109 when things are hard (in Korean, November 2025).</a></li>
+                      </ul>
+                      <div class="editorial-note">
+                        <h3>About this article</h3>
+                        <p>App details are checked against MiniCycle's current behavior. Health information is summarized from the linked clinical and public-health sources and is educational, not a diagnosis or a substitute for medical care. <a href="../../about/">Read the editorial approach</a>.</p>
+                      </div>
+                    </section>
+                  </div>
+                  <aside class="article-sidebar">
+                    <nav class="article-toc" aria-label="On this page">
+                      <p class="toc-title">On this page</p>
+                      <ol>
+        <li><a href="#section-1">What is PMDD, and how is it different from PMS?</a></li>
+<li><a href="#section-2">PMDD symptoms</a></li>
+<li><a href="#section-3">When PMDD symptoms start and when they ease</a></li>
+<li><a href="#section-4">How PMDD is diagnosed, and why a self-test is not enough</a></li>
+<li><a href="#section-5">Treatment and self-help for PMDD</a></li>
+<li><a href="#section-6">When to get help, and when it is urgent</a></li>
+<li><a href="#section-7">What to record before an appointment</a></li>
+<li><a href="#section-8">PMDD questions</a></li>
+                      </ol>
+                    </nav>
+                  </aside>
+                </div>
+              </article>
+              <section class="related-section" aria-labelledby="related-title">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Keep exploring</p>
+                    <h2 id="related-title">More guides you may like</h2>
+                  </div>
+                  <a class="text-link section-link" href="../">All guides<span aria-hidden="true">&nbsp;&rarr;</span></a>
+                </div>
+                <div class="post-grid related-grid">
+        <article class="post-card related-card" data-guide-card data-topic="cycle" data-search-value="cycle health pms symptoms: when they start and how long pms lasts what pms is, common physical and emotional symptoms, when pms starts after ovulation and how long it lasts, plus signs of pmdd and when to see a doctor.">
+  <img class="post-card-image" src="../../assets/blog-symptom-notes-editorial-20260906.jpg" alt="A woman sitting beside a bed and writing symptom notes, gouache illustration" width="1200" height="675" loading="lazy">
+  <div class="post-card-topline">
+    <p class="category-pill">Cycle health</p>
+    <span class="card-accent" aria-hidden="true"></span>
+  </div>
+  <h3><a href="../pms-symptoms-timing-what-is-normal/">PMS symptoms: when they start and how long PMS lasts</a></h3>
+  <p class="post-description">What PMS is, common physical and emotional symptoms, when PMS starts after ovulation and how long it lasts, plus signs of PMDD and when to see a doctor.</p>
+  <div class="post-card-footer">
+    <p class="post-meta"><time datetime="2026-06-18">2026.06.18</time><span aria-hidden="true">&middot;</span>8 min read</p>
+    <span class="text-link" aria-hidden="true">Read guide<span>&nbsp;&rarr;</span></span>
+  </div>
+</article>
+<article class="post-card related-card" data-guide-card data-topic="cycle" data-search-value="cycle health pms vs early pregnancy symptoms: overlap and when to test pms and early pregnancy share sore breasts, tiredness and mood changes. learn what differs, when a pregnancy test is reliable, and when to seek care.">
+  <img class="post-card-image" src="../../assets/blog-cycle-phases-editorial-20260906.jpg" alt="A woman by a window looking at a notebook and botanical sprigs, gouache illustration" width="1200" height="675" loading="lazy">
+  <div class="post-card-topline">
+    <p class="category-pill">Cycle health</p>
+    <span class="card-accent" aria-hidden="true"></span>
+  </div>
+  <h3><a href="../pms-vs-early-pregnancy-symptoms/">PMS vs early pregnancy symptoms: overlap and when to test</a></h3>
+  <p class="post-description">PMS and early pregnancy share sore breasts, tiredness and mood changes. Learn what differs, when a pregnancy test is reliable, and when to seek care.</p>
+  <div class="post-card-footer">
+    <p class="post-meta"><time datetime="2026-12-04">2026.12.04</time><span aria-hidden="true">&middot;</span>8 min read</p>
+    <span class="text-link" aria-hidden="true">Read guide<span>&nbsp;&rarr;</span></span>
+  </div>
+</article>
+<article class="post-card related-card" data-guide-card data-topic="cycle" data-search-value="cycle health what to tell your doctor about your period: a tracking guide prepare for a period appointment with the dates and symptoms you already know. what to bring, when to seek care, and how to separate saved records from forecasts.">
+  <img class="post-card-image" src="../../assets/blog-doctor-notes-editorial-20260906.jpg" alt="A woman discussing an open notebook with a clinician, gouache illustration" width="1200" height="675" loading="lazy">
+  <div class="post-card-topline">
+    <p class="category-pill">Cycle health</p>
+    <span class="card-accent" aria-hidden="true"></span>
+  </div>
+  <h3><a href="../what-to-tell-doctor-about-your-period/">What to tell your doctor about your period: a tracking guide</a></h3>
+  <p class="post-description">Prepare for a period appointment with the dates and symptoms you already know. What to bring, when to seek care, and how to separate saved records from forecasts.</p>
+  <div class="post-card-footer">
+    <p class="post-meta"><time datetime="2026-06-15">2026.06.15</time><span aria-hidden="true">&middot;</span>4 min read</p>
+    <span class="text-link" aria-hidden="true">Read guide<span>&nbsp;&rarr;</span></span>
+  </div>
+</article>
+                </div>
+              </section>
+            </main>
+        <footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../">
+        <img class="brand-icon" src="../../assets/minicycle-app-icon.png" alt="" width="34" height="34" loading="lazy">
+        <span>MiniCycle</span>
+      </a>
+      <p>A quieter, more private way to understand your cycle.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="../../blog/">Blog</a>
+      <a href="../../support/">Support</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../about/">About</a>
+    </nav>
+    <p class="copyright">&copy; 2026 MiniCycle. Built thoughtfully for iPhone.</p>
+  </div>
+</footer>
+          </body>
+        </html>
