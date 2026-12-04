@@ -1,0 +1,432 @@
+        <!doctype html>
+        <html lang="en">
+                <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="color-scheme" content="light dark">
+          <meta name="theme-color" content="#fbf8fa" data-theme-color>
+          <title>PMS vs early pregnancy symptoms: overlap and when to test</title>
+          <meta name="description" content="PMS and early pregnancy share sore breasts, tiredness and mood changes. Learn what differs, when a pregnancy test is reliable, and when to seek care.">
+          <link rel="canonical" href="https://minicycle.net/blog/pms-vs-early-pregnancy-symptoms/">
+            <link rel="alternate" hreflang="en" href="https://minicycle.net/blog/pms-vs-early-pregnancy-symptoms/">
+    <link rel="alternate" hreflang="ko" href="https://minicycle.net/ko/blog/pms-vs-early-pregnancy-symptoms/">
+    <link rel="alternate" hreflang="x-default" href="https://minicycle.net/blog/pms-vs-early-pregnancy-symptoms/">
+          <link rel="alternate" type="application/rss+xml" title="MiniCycle Blog" href="https://minicycle.net/feed.xml">
+          <meta property="og:type" content="article">
+          <meta property="og:site_name" content="MiniCycle">
+          <meta property="og:locale" content="en_US">
+          <meta property="og:locale:alternate" content="ko_KR">
+          <meta property="og:title" content="PMS vs early pregnancy symptoms: overlap and when to test">
+          <meta property="og:description" content="PMS and early pregnancy share sore breasts, tiredness and mood changes. Learn what differs, when a pregnancy test is reliable, and when to seek care.">
+          <meta property="og:url" content="https://minicycle.net/blog/pms-vs-early-pregnancy-symptoms/">
+          <meta property="og:image" content="https://minicycle.net/assets/blog-cycle-phases-editorial-20260906.jpg">
+          <meta property="og:image:type" content="image/jpeg">
+          <meta property="og:image:alt" content="A woman by a window looking at a notebook and botanical sprigs, gouache illustration">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:title" content="PMS vs early pregnancy symptoms: overlap and when to test">
+          <meta name="twitter:description" content="PMS and early pregnancy share sore breasts, tiredness and mood changes. Learn what differs, when a pregnancy test is reliable, and when to seek care.">
+          <meta name="twitter:image" content="https://minicycle.net/assets/blog-cycle-phases-editorial-20260906.jpg">
+          <meta name="twitter:image:alt" content="A woman by a window looking at a notebook and botanical sprigs, gouache illustration">
+            <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+        <script>
+  (() => {
+    const storageKey = 'minicycle-theme';
+    const root = document.documentElement;
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    root.classList.add('js');
+
+    function storedTheme() {
+      try {
+        const value = window.localStorage.getItem(storageKey);
+        return value === 'light' || value === 'dark' ? value : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function currentTheme() {
+      return root.dataset.theme || (systemTheme.matches ? 'dark' : 'light');
+    }
+
+    function updateThemeUI() {
+      const dark = currentTheme() === 'dark';
+      const themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) themeColor.setAttribute('content', dark ? '#121014' : '#fbf8fa');
+      const toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+      const label = dark
+        ? toggle.dataset.lightLabel
+        : toggle.dataset.darkLabel;
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
+    }
+
+    const savedTheme = storedTheme();
+    if (savedTheme) root.dataset.theme = savedTheme;
+    updateThemeUI();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+      updateThemeUI();
+      toggle.addEventListener('click', () => {
+        const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = nextTheme;
+        try {
+          window.localStorage.setItem(storageKey, nextTheme);
+        } catch (_) {
+          // The selected theme still applies for this page when storage is unavailable.
+        }
+        updateThemeUI();
+      });
+      if (typeof systemTheme.addEventListener === 'function') {
+        systemTheme.addEventListener('change', () => {
+          if (!root.dataset.theme) updateThemeUI();
+        });
+      }
+      window.addEventListener('storage', (event) => {
+        if (event.key !== storageKey) return;
+        if (event.newValue === 'light' || event.newValue === 'dark') {
+          root.dataset.theme = event.newValue;
+        } else {
+          delete root.dataset.theme;
+        }
+        updateThemeUI();
+      });
+    });
+  })();
+</script>
+
+          <link rel="stylesheet" href="../../styles.css?v=20261203-1">
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-EVWW34DFGG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EVWW34DFGG');
+  function trackAppStoreClick(link) {
+    if (typeof gtag !== 'function') return true;
+    gtag('event', 'app_store_click', {
+      link_url: link.href,
+      link_text: link.textContent.trim(),
+      language: link.dataset.language,
+      placement: link.dataset.placement,
+      content_group: link.dataset.contentGroup || '',
+      transport_type: 'beacon'
+    });
+    return true;
+  }
+  function trackBlogArticleEngagement() {
+    const article = document.querySelector('article.article[data-content-group]');
+    if (!article || typeof gtag !== 'function') return;
+
+    const progressThresholds = [50, 75, 90];
+    const sentProgress = new Set();
+    const minReadMs = Number(article.dataset.minReadMs || 30000);
+    let maxPercent = 0;
+    let readCompleteSent = false;
+    let activeMs = 0;
+    let lastTick = Date.now();
+    let wasActive = !document.hidden && document.hasFocus();
+
+    function recordActiveTime() {
+      const now = Date.now();
+      if (wasActive) activeMs += now - lastTick;
+      lastTick = now;
+      wasActive = !document.hidden && document.hasFocus();
+    }
+
+    function articlePercent() {
+      const articleTop = article.getBoundingClientRect().top + window.scrollY;
+      const articleHeight = Math.max(article.offsetHeight, 1);
+      const viewportBottom = window.scrollY + window.innerHeight;
+      return Math.max(0, Math.min(100, Math.floor(((viewportBottom - articleTop) / articleHeight) * 100)));
+    }
+
+    function send(eventName, params) {
+      gtag('event', eventName, Object.assign({
+        language: article.dataset.language,
+        content_group: article.dataset.contentGroup,
+        article_path: window.location.pathname,
+        transport_type: 'beacon'
+      }, params));
+    }
+
+    function evaluate() {
+      recordActiveTime();
+      maxPercent = Math.max(maxPercent, articlePercent());
+
+      progressThresholds.forEach((threshold) => {
+        if (maxPercent >= threshold && !sentProgress.has(threshold)) {
+          sentProgress.add(threshold);
+          send('blog_article_progress', {
+            scroll_percent: threshold,
+            active_seconds: Math.round(activeMs / 1000)
+          });
+        }
+      });
+
+      if (!readCompleteSent && maxPercent >= 90 && activeMs >= minReadMs) {
+        readCompleteSent = true;
+        send('blog_article_read_complete', {
+          max_percent: maxPercent,
+          active_seconds: Math.round(activeMs / 1000),
+          min_read_seconds: Math.round(minReadMs / 1000)
+        });
+      }
+    }
+
+    window.addEventListener('scroll', evaluate, { passive: true });
+    window.addEventListener('resize', evaluate);
+    document.addEventListener('visibilitychange', evaluate);
+    window.addEventListener('pagehide', evaluate);
+    window.setInterval(evaluate, 5000);
+    evaluate();
+  }
+  window.addEventListener('DOMContentLoaded', trackBlogArticleEngagement);
+</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://minicycle.net/blog/pms-vs-early-pregnancy-symptoms/#article","headline":"PMS vs early pregnancy symptoms: overlap and when to test","description":"PMS and early pregnancy share sore breasts, tiredness and mood changes. Learn what differs, when a pregnancy test is reliable, and when to seek care.","image":{"@type":"ImageObject","url":"https://minicycle.net/assets/blog-cycle-phases-editorial-20260906.jpg","width":1200,"height":675,"caption":"AI-generated gouache illustration. A woman by a window looking at a notebook and botanical sprigs."},"datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"en","author":{"@type":"Person","@id":"https://minicycle.net/about/#chanwook-kim","name":"Chanwook Kim","alternateName":"김찬욱","url":"https://minicycle.net/about/","jobTitle":"MiniCycle developer","worksFor":{"@id":"https://minicycle.net/#organization"}},"publisher":{"@type":"Organization","@id":"https://minicycle.net/#organization","name":"MiniCycle","url":"https://minicycle.net/","logo":{"@type":"ImageObject","url":"https://minicycle.net/assets/minicycle-app-icon.png","width":1024,"height":1024}},"isPartOf":{"@id":"https://minicycle.net/#website"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://minicycle.net/blog/pms-vs-early-pregnancy-symptoms/#webpage"}},{"@type":"BreadcrumbList","@id":"https://minicycle.net/blog/pms-vs-early-pregnancy-symptoms/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"MiniCycle","item":"https://minicycle.net/"},{"@type":"ListItem","position":2,"name":"MiniCycle Blog","item":"https://minicycle.net/blog/"},{"@type":"ListItem","position":3,"name":"PMS vs early pregnancy symptoms: overlap and when to test","item":"https://minicycle.net/blog/pms-vs-early-pregnancy-symptoms/"}]}]}</script>
+        </head>
+          <body class="article-page">
+        <a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../../">
+      <img class="brand-icon" src="../../assets/minicycle-app-icon.png" alt="" width="34" height="34">
+      <span>MiniCycle</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../blog/">Blog</a>
+      <a href="../../support/">Support</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../about/">About</a>
+    </nav>
+    <div class="header-controls">
+      <button class="theme-toggle" type="button" data-theme-toggle data-light-label="Switch to light mode" data-dark-label="Switch to dark mode" aria-label="Toggle color theme">
+        <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>
+        <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.1 15.4A8.2 8.2 0 0 1 8.6 3.9 8.2 8.2 0 1 0 20.1 15.4Z"></path></svg>
+      </button>
+      <a class="language-link" href="../../ko/blog/pms-vs-early-pregnancy-symptoms/" lang="ko" hreflang="ko" aria-label="한국어">한국어</a>
+    </div>
+  </div>
+</header>
+            <main class="page article-page-main" id="main-content">
+              <article class="article" data-language="en" data-content-group="pms-vs-early-pregnancy-symptoms" data-min-read-ms="90000">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="../../">MiniCycle</a></li>
+    <li><a href="../">Blog</a></li>
+    <li aria-current="page">PMS vs early pregnancy symptoms: overlap and when to test</li>
+  </ol>
+</nav>
+                <header class="article-header">
+                  <div class="article-heading">
+                    <p class="category-pill">Cycle health</p>
+                    <h1>PMS vs early pregnancy symptoms: overlap and when to test</h1>
+                    <p class="article-meta"><span>Published <time datetime="2026-12-04">December 4, 2026</time></span><span aria-hidden="true">&middot;</span><span>by <a href="../../about/">Chanwook Kim</a>, MiniCycle developer</span><span aria-hidden="true">&middot;</span><span>8 min read</span></p>
+                    <section class="answer-summary" aria-label="At a glance">
+                      <p class="eyebrow">At a glance</p>
+                      <p>PMS and early pregnancy share many symptoms, including sore or tender breasts, tiredness, constipation, mood changes, and food cravings, so symptoms alone cannot tell you which one you have. A pregnancy test can: most tests work from the first day of a missed period, or at least 21 days after unprotected sex if you do not know when your period is due. If pregnancy is possible and you have one-sided lower abdominal pain, unusual bleeding, shoulder-tip pain, or fainting, get medical advice without waiting for a positive test.</p>
+                    </section>
+                  </div>
+                  <figure class="article-visual">
+                    <div class="article-visual-frame">
+                      <img class="article-hero" src="../../assets/blog-cycle-phases-editorial-20260906.jpg" alt="A woman by a window looking at a notebook and botanical sprigs, gouache illustration" width="1200" height="675" loading="eager">
+                    </div>
+                    <figcaption>AI-generated gouache illustration. A woman by a window looking at a notebook and botanical sprigs.</figcaption>
+                  </figure>
+                </header>
+                <div class="article-layout">
+                  <div class="article-body">
+        <section class="article-section" aria-labelledby="section-1">
+  <h2 id="section-1">Can you tell PMS from early pregnancy by symptoms?</h2>
+<p>Not reliably. PMS symptoms come after ovulation and before a period starts, and the <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women&#x27;s Health</a> explains that researchers link them to estrogen and progesterone falling when pregnancy has not happened. The <a class="source-link" href="https://www.nhs.uk/pregnancy/trying-for-a-baby/signs-and-symptoms-that-might-mean-youre-pregnant/">NHS</a> says early signs of pregnancy usually start around 4 to 6 weeks of pregnancy, and that not everyone has all of them.</p>
+<p>Both can show up in the days before and around an expected period. Some feel almost the same: the NHS notes that in early pregnancy your breasts may become larger and feel tender, &ldquo;just as they might do before your period.&rdquo;</p>
+<p>So a symptom list can tell you when it is worth taking a test, but it cannot replace one. A pregnancy test, and a clinician when something feels wrong, are what answer the question.</p>
+<p class="article-next-reading">For PMS on its own, including how long it usually lasts, read <a class="source-link" href="https://minicycle.net/blog/pms-symptoms-timing-what-is-normal/">PMS symptoms: when they start and how long PMS lasts</a>.</p>
+</section>
+<section class="article-section" aria-labelledby="section-2">
+  <h2 id="section-2">Symptoms PMS and early pregnancy share</h2>
+<p>Comparing the PMS symptom lists from the <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women&#x27;s Health</a> and the <a class="source-link" href="https://www.nhs.uk/conditions/pre-menstrual-syndrome/">NHS</a> with the <a class="source-link" href="https://www.nhs.uk/pregnancy/trying-for-a-baby/signs-and-symptoms-that-might-mean-youre-pregnant/">NHS list of early pregnancy signs</a>, these appear on both sides:</p>
+<ul>
+<li><strong>Sore, swollen, or tender breasts.</strong></li>
+<li><strong>Tiredness.</strong> PMS lists include tiredness and sleep problems; the NHS pregnancy list describes feeling extremely tired after your usual daily activities.</li>
+<li><strong>Constipation.</strong> The Office on Women&#x27;s Health lists constipation or diarrhea with PMS, and the NHS lists constipation as an early pregnancy sign.</li>
+<li><strong>Mood changes.</strong> Mood swings and irritability with PMS; changes in mood and many different emotions in early pregnancy.</li>
+<li><strong>Appetite changes and food cravings.</strong> Both lists include them, and in pregnancy the NHS also mentions losing interest in foods you usually enjoy.</li>
+</ul>
+<p>Nausea is not a clean dividing line either. The NHS lists feeling or being sick as an early pregnancy sign, while Korea&#x27;s <a class="source-link" href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6613">National Health Information Portal</a> includes nausea among physical PMS symptoms.</p>
+<p>Having one, several, or none of these does not point either way. PMS symptoms vary from cycle to cycle, and the NHS notes that every pregnancy is different.</p>
+</section>
+<section class="article-section" aria-labelledby="section-3">
+  <h2 id="section-3">Signs that lean one way, and why they are still not proof</h2>
+<p><strong>Signs worth testing for.</strong> A missed period is the clearest one. The <a class="source-link" href="https://www.nhs.uk/pregnancy/trying-for-a-baby/signs-and-symptoms-that-might-mean-youre-pregnant/">NHS</a> also lists a bleed like a very light period, with some spotting or only a little blood, around the time your period is due (implantation bleeding); needing to pee more often than usual without pain; a metallic taste; sensitivity to certain smells; and more vaginal discharge without soreness. These are on the NHS pregnancy list but not on the PMS lists from the NHS and the Office on Women&#x27;s Health. None of them confirms pregnancy on its own.</p>
+<p><strong>A pattern that fits PMS.</strong> The <a class="source-link" href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women&#x27;s Health</a> says PMS symptoms go away within a few days after a period starts. If your period arrives as usual and the symptoms fade over the next few days, that matches the PMS pattern.</p>
+<p><strong>Bleeding does not rule pregnancy out.</strong> <a class="source-link" href="https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy">ACOG</a> says bleeding in the first trimester happens in 15 to 25 in 100 pregnancies, and light bleeding or spotting can occur 1 to 2 weeks after fertilization, when the fertilized egg implants. The <a class="source-link" href="https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/">NHS</a> adds that some women mistake the bleeding of an ectopic pregnancy for a regular period. If pregnancy is possible and a &ldquo;period&rdquo; is unusually light or short, or comes with pain, take a test and get advice.</p>
+<p class="article-next-reading">For recording bleeding that differs from your usual period, see <a class="source-link" href="https://minicycle.net/blog/spotting-between-periods-what-to-note/">Spotting between periods: what to note and when to get checked</a>.</p>
+</section>
+<section class="article-section" aria-labelledby="section-4">
+  <h2 id="section-4">When to take a pregnancy test</h2>
+<p>The <a class="source-link" href="https://www.nhs.uk/pregnancy/trying-for-a-baby/doing-a-pregnancy-test/">NHS</a> says most pregnancy tests can be used from the first day of a missed period. If you do not know when your next period is due, test at least 21 days after you last had unprotected sex. Some very sensitive tests can be used before a missed period.</p>
+<p>Tests look for the hormone hCG, which the NHS says starts to be produced around 6 days after fertilisation. <a class="source-link" href="https://medlineplus.gov/lab-tests/pregnancy-test/">MedlinePlus</a> explains that if you test too soon, your body may not yet have made enough hCG to show up, and that home urine tests are 97 to 99% accurate when done a week or two after a missed period.</p>
+<ul>
+<li><strong>A positive result</strong> is almost certainly correct, according to the NHS.</li>
+<li><strong>A negative result</strong> is less reliable, especially if you tested early or did not follow the instructions. If you still think you may be pregnant, wait a few days and test again. The NHS advises speaking to a GP if a second test is negative and your period has still not arrived; MedlinePlus says to call your provider after two negative home tests if you still think you are pregnant.</li>
+<li><strong>Follow your test&#x27;s instructions</strong>, including how long to wait before reading it. The NHS notes that hormones in the contraceptive pill do not stop a test working, but some medicines can affect results.</li>
+</ul>
+<p class="article-next-reading">For a worked timing example and what an early negative means, read <a class="source-link" href="https://minicycle.net/blog/why-is-my-period-late-common-reasons/">Why is my period late? What to check first</a>.</p>
+</section>
+<section class="article-section" aria-labelledby="section-5">
+  <h2 id="section-5">When to get medical advice</h2>
+<p><strong>Do not wait for a positive test if warning signs appear.</strong> The <a class="source-link" href="https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/">NHS</a> lists symptoms of an ectopic pregnancy, which usually develop between the 4th and 12th weeks: vaginal bleeding, tummy pain low down on one side, pain in the tip of the shoulder, and pain when peeing or pain or pressure in your bottom when pooing. If you might be pregnant and have a combination of these, contact a doctor or urgent advice service even if you have not had a positive test.</p>
+<p>Sudden, sharp, and intense tummy pain together with feeling very dizzy, fainting, or feeling sick needs emergency care straight away. Use local emergency services rather than waiting to repeat a test.</p>
+<p><strong>After a positive test.</strong> The NHS advises getting in touch with pregnancy care as soon as possible if you plan to continue the pregnancy, and you can also talk confidentially with a healthcare professional if you are not sure. <a class="source-link" href="https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy">ACOG</a> advises contacting your ob-gyn about any bleeding during pregnancy.</p>
+<p><strong>If it turns out to be PMS.</strong> The <a class="source-link" href="https://www.nhs.uk/conditions/pre-menstrual-syndrome/">NHS</a> recommends seeing a GP when PMS symptoms affect daily life or lifestyle changes have not helped.</p>
+</section>
+<section class="article-section" aria-labelledby="section-6">
+  <h2 id="section-6">What to note while you wait to test</h2>
+<p>Writing things down with dates keeps the timeline clear when days blur together, and it is useful to show a clinician. Note the date, any symptoms and how strong they were, whether there was bleeding and how it compared with your usual period, and the date and result of each test.</p>
+<p><strong>Fictional example:</strong> these entries show a format, not a pattern that means pregnancy or PMS.</p>
+<p><strong>November 18:</strong> breasts tender, tired in the afternoon; no bleeding.</p>
+<p><strong>November 24:</strong> the day a period would usually start; no bleeding.</p>
+<p><strong>November 25:</strong> home test following the instructions, negative.</p>
+<p><strong>November 28:</strong> still no bleeding; second test.</p>
+<p>In this example, a negative on November 25 was only one day after the expected period, so a second test a few days later follows the NHS advice above. If that one is negative too and the period has still not come, the next step is a GP or other clinician.</p>
+<p>In MiniCycle, you can tap a calendar date and add a free-text note of up to 999 characters for entries like these. MiniCycle&#x27;s predicted period date is an estimate from your past records; it cannot tell whether you are pregnant, so use your own dates and a test. <a class="source-link" href="https://minicycle.net/blog/minicycle-daily-notes-track-symptoms/">Daily notes in MiniCycle</a> shows the steps, and <a class="source-link" href="https://minicycle.net/blog/why-minicycle-predicted-period-date-changes/">why the predicted date can change</a> explains the estimate.</p>
+</section>
+<section class="article-section" aria-labelledby="section-7">
+  <h2 id="section-7">PMS or pregnancy questions</h2>
+<p><strong>Can early pregnancy feel exactly like PMS?</strong> It can feel very similar. Breast tenderness, tiredness, mood changes, and cravings appear in both, so a test is the way to find out.</p>
+<p><strong>Is nausea a sign of pregnancy rather than PMS?</strong> Not on its own. Nausea can happen with PMS, and in pregnancy Korea&#x27;s <a class="source-link" href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5430">National Health Information Portal</a> says morning sickness usually begins 4 to 5 weeks after the last period.</p>
+<p><strong>What does implantation bleeding look like?</strong> The NHS describes it as a bleed like a very light period, with some spotting or only a little blood, around the time a period is due. Bleeding alone cannot tell you whether you are pregnant, so test if pregnancy is possible.</p>
+<p><strong>Can I test before my period is late?</strong> Some very sensitive tests can be used before a missed period, but a negative result that early is less reliable. Test again after a few days if your period does not come.</p>
+<p><strong>I got my period. Could I still be pregnant?</strong> Bleeding can happen in early pregnancy, and ectopic pregnancy bleeding can be mistaken for a period. If the bleeding was unusually light or short, or came with pain, take a test and get medical advice.</p>
+</section>
+                    <section class="callout" aria-labelledby="try-minicycle">
+                      <img class="callout-mark" src="../../assets/minicycle-app-icon.png" alt="" width="42" height="42" loading="lazy">
+                      <div class="callout-copy">
+                        <p class="eyebrow">MiniCycle for iPhone</p>
+                        <h2 id="try-minicycle">Try MiniCycle</h2>
+                        <p>MiniCycle is built for a clean iPhone period calendar, local records, simple statistics, and a home screen widget.</p>
+                      </div>
+                      <a class="button" href="https://apps.apple.com/us/app/mini-cycle/id6760011450?pt=117277509&amp;ct=web-download-link&amp;mt=8" data-language="en" data-placement="blog_article_callout" data-content-group="pms-vs-early-pregnancy-symptoms" onclick="trackAppStoreClick(this)">View on the App Store</a>
+                    </section>
+                    <section class="author-card" aria-labelledby="author-title">
+                      <img class="author-mark" src="../../assets/minicycle-app-icon.png" alt="" width="54" height="54" loading="lazy">
+                      <div>
+                        <p class="eyebrow">Author</p>
+                        <h2 id="author-title"><a href="../../about/">Chanwook Kim</a></h2>
+                        <p>Chanwook Kim builds MiniCycle and documents how the app works. Health guides are grounded in the cited sources and do not imply medical credentials or clinician review.</p>
+                      </div>
+                    </section>
+                    <section class="references-section" aria-labelledby="references-title">
+                      <p class="eyebrow">MiniCycle editorial</p>
+                      <h2 id="references-title">References</h2>
+                      <ul class="references">
+        <li><a href="https://www.nhs.uk/pregnancy/trying-for-a-baby/signs-and-symptoms-that-might-mean-youre-pregnant/">NHS. Signs and symptoms that might mean you&#x27;re pregnant.</a></li>
+<li><a href="https://www.nhs.uk/pregnancy/trying-for-a-baby/doing-a-pregnancy-test/">NHS. Doing a pregnancy test.</a></li>
+<li><a href="https://medlineplus.gov/lab-tests/pregnancy-test/">MedlinePlus. Pregnancy Test.</a></li>
+<li><a href="https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy">ACOG. Bleeding During Pregnancy.</a></li>
+<li><a href="https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/">NHS. Ectopic pregnancy: Symptoms.</a></li>
+<li><a href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women&#x27;s Health. Premenstrual syndrome (PMS).</a></li>
+<li><a href="https://www.nhs.uk/conditions/pre-menstrual-syndrome/">NHS. PMS (premenstrual syndrome).</a></li>
+<li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6613">Korea Disease Control and Prevention Agency, National Health Information Portal. Irregular menstrual cycles and premenstrual syndrome (in Korean).</a></li>
+<li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5430">Korea Disease Control and Prevention Agency, National Health Information Portal. Morning sickness (in Korean).</a></li>
+                      </ul>
+                      <div class="editorial-note">
+                        <h3>About this article</h3>
+                        <p>App details are checked against MiniCycle's current behavior. Health information is summarized from the linked clinical and public-health sources and is educational, not a diagnosis or a substitute for medical care. <a href="../../about/">Read the editorial approach</a>.</p>
+                      </div>
+                    </section>
+                  </div>
+                  <aside class="article-sidebar">
+                    <nav class="article-toc" aria-label="On this page">
+                      <p class="toc-title">On this page</p>
+                      <ol>
+        <li><a href="#section-1">Can you tell PMS from early pregnancy by symptoms?</a></li>
+<li><a href="#section-2">Symptoms PMS and early pregnancy share</a></li>
+<li><a href="#section-3">Signs that lean one way, and why they are still not proof</a></li>
+<li><a href="#section-4">When to take a pregnancy test</a></li>
+<li><a href="#section-5">When to get medical advice</a></li>
+<li><a href="#section-6">What to note while you wait to test</a></li>
+<li><a href="#section-7">PMS or pregnancy questions</a></li>
+                      </ol>
+                    </nav>
+                  </aside>
+                </div>
+              </article>
+              <section class="related-section" aria-labelledby="related-title">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Keep exploring</p>
+                    <h2 id="related-title">More guides you may like</h2>
+                  </div>
+                  <a class="text-link section-link" href="../">All guides<span aria-hidden="true">&nbsp;&rarr;</span></a>
+                </div>
+                <div class="post-grid related-grid">
+        <article class="post-card related-card" data-guide-card data-topic="cycle" data-search-value="cycle health pms symptoms: when they start and how long pms lasts what pms is, common physical and emotional symptoms, when pms starts after ovulation and how long it lasts, plus signs of pmdd and when to see a doctor.">
+  <img class="post-card-image" src="../../assets/blog-symptom-notes-editorial-20260906.jpg" alt="A woman sitting beside a bed and writing symptom notes, gouache illustration" width="1200" height="675" loading="lazy">
+  <div class="post-card-topline">
+    <p class="category-pill">Cycle health</p>
+    <span class="card-accent" aria-hidden="true"></span>
+  </div>
+  <h3><a href="../pms-symptoms-timing-what-is-normal/">PMS symptoms: when they start and how long PMS lasts</a></h3>
+  <p class="post-description">What PMS is, common physical and emotional symptoms, when PMS starts after ovulation and how long it lasts, plus signs of PMDD and when to see a doctor.</p>
+  <div class="post-card-footer">
+    <p class="post-meta"><time datetime="2026-06-18">2026.06.18</time><span aria-hidden="true">&middot;</span>8 min read</p>
+    <span class="text-link" aria-hidden="true">Read guide<span>&nbsp;&rarr;</span></span>
+  </div>
+</article>
+<article class="post-card related-card" data-guide-card data-topic="cycle" data-search-value="cycle health why is my period late? what to check first learn when to take a pregnancy test for a late period, what an early negative means, and when to seek care without waiting for another test.">
+  <img class="post-card-image" src="../../assets/blog-cycle-variation-editorial-20260906.jpg" alt="A middle-aged woman reviewing notebooks and a calendar, gouache illustration" width="1200" height="675" loading="lazy">
+  <div class="post-card-topline">
+    <p class="category-pill">Cycle health</p>
+    <span class="card-accent" aria-hidden="true"></span>
+  </div>
+  <h3><a href="../why-is-my-period-late-common-reasons/">Why is my period late? What to check first</a></h3>
+  <p class="post-description">Learn when to take a pregnancy test for a late period, what an early negative means, and when to seek care without waiting for another test.</p>
+  <div class="post-card-footer">
+    <p class="post-meta"><time datetime="2026-06-04">2026.06.04</time><span aria-hidden="true">&middot;</span>3 min read</p>
+    <span class="text-link" aria-hidden="true">Read guide<span>&nbsp;&rarr;</span></span>
+  </div>
+</article>
+<article class="post-card related-card" data-guide-card data-topic="cycle" data-search-value="cycle health can you get pregnant on your period? what&#x27;s actually possible pregnancy from sex during a period is possible. learn why a calendar is not contraception and how emergency contraception time limits differ by method.">
+  <img class="post-card-image" src="../../assets/blog-fertile-window-editorial-20260906.jpg" alt="A woman placing a basal thermometer beside a notebook and calendar, gouache illustration" width="1200" height="675" loading="lazy">
+  <div class="post-card-topline">
+    <p class="category-pill">Cycle health</p>
+    <span class="card-accent" aria-hidden="true"></span>
+  </div>
+  <h3><a href="../can-you-get-pregnant-on-your-period/">Can you get pregnant on your period? What&#x27;s actually possible</a></h3>
+  <p class="post-description">Pregnancy from sex during a period is possible. Learn why a calendar is not contraception and how emergency contraception time limits differ by method.</p>
+  <div class="post-card-footer">
+    <p class="post-meta"><time datetime="2026-06-24">2026.06.24</time><span aria-hidden="true">&middot;</span>3 min read</p>
+    <span class="text-link" aria-hidden="true">Read guide<span>&nbsp;&rarr;</span></span>
+  </div>
+</article>
+                </div>
+              </section>
+            </main>
+        <footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../../">
+        <img class="brand-icon" src="../../assets/minicycle-app-icon.png" alt="" width="34" height="34" loading="lazy">
+        <span>MiniCycle</span>
+      </a>
+      <p>A quieter, more private way to understand your cycle.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="../../blog/">Blog</a>
+      <a href="../../support/">Support</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../about/">About</a>
+    </nav>
+    <p class="copyright">&copy; 2026 MiniCycle. Built thoughtfully for iPhone.</p>
+  </div>
+</footer>
+          </body>
+        </html>
