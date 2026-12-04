@@ -27,7 +27,7 @@ class Page(HTMLParser):
         self.title, self._in_title, self._in_ld, self.ld = '', False, False, []
         self._ld_buf = ''
         self.in_main = 0
-        self.lang = self.og_url = None
+        self.lang = self.og_url = self.rss = None
         self.main_links = []
         self.in_picture = 0
         self.picture_has_webp = False
@@ -67,6 +67,8 @@ class Page(HTMLParser):
             rel = (a.get('rel') or '').lower()
             if rel == 'canonical':
                 self.canonical = a.get('href')
+            elif rel == 'alternate' and a.get('type') == 'application/rss+xml':
+                self.rss = a.get('href')
             elif rel == 'alternate' and a.get('hreflang'):
                 self.alternates[a['hreflang']] = a.get('href')
             elif rel in ('stylesheet', 'icon', 'apple-touch-icon') and a.get('href'):
@@ -288,26 +290,36 @@ def main():
         if loc in article_dates and lm != article_dates[loc][1]:
             errors.append(f'sitemap lastmod {lm} != dateModified {article_dates[loc][1]}: {loc}')
 
-    # feed
-    feed = ET.parse(os.path.join(ROOT, 'feed.xml')).getroot()
-    feed_links = [i.find('link').text.strip() for i in feed.iter('item')]
+    # feeds: feed.xml carries the English articles, ko/feed.xml the Korean ones
     from email.utils import parsedate_to_datetime
-    for i in feed.iter('item'):
-        l = i.find('link').text.strip()
-        if l in pages:
-            if html_text(i.find('title').text) != html_text(pages[l].title):
-                errors.append(f'feed title differs from page: {l}')
-            if html_text(i.find('description').text) != html_text(pages[l].description or ''):
-                errors.append(f'feed description differs from page: {l}')
-            pd = parsedate_to_datetime(i.find('pubDate').text).strftime('%Y-%m-%d')
-            if l in article_dates and pd != article_dates[l][0]:
-                errors.append(f'feed pubDate {pd} != datePublished {article_dates[l][0]}: {l}')
-    for l in feed_links:
-        if l not in indexable:
-            errors.append(f'feed item not indexable: {l}')
     en_articles = {u for u in articles if '/ko/' not in u}
-    for u in sorted(en_articles - set(feed_links)):
-        errors.append(f'feed missing article: {u}')
+    feed_links = []
+    for feed_file, group, lang in (('feed.xml', en_articles, 'en'), ('ko/feed.xml', articles - en_articles, 'ko')):
+        feed_path = os.path.join(ROOT, feed_file)
+        if not os.path.exists(feed_path):
+            errors.append(f'missing feed: {feed_file}')
+            continue
+        links = []
+        for i in ET.parse(feed_path).getroot().iter('item'):
+            l = i.find('link').text.strip()
+            links.append(l)
+            if l in pages:
+                if html_text(i.find('title').text) != html_text(pages[l].title):
+                    errors.append(f'{feed_file} title differs from page: {l}')
+                if html_text(i.find('description').text) != html_text(pages[l].description or ''):
+                    errors.append(f'{feed_file} description differs from page: {l}')
+                pd = parsedate_to_datetime(i.find('pubDate').text).strftime('%Y-%m-%d')
+                if l in article_dates and pd != article_dates[l][0]:
+                    errors.append(f'{feed_file} pubDate {pd} != datePublished {article_dates[l][0]}: {l}')
+            if l not in group:
+                errors.append(f'{feed_file} item is not an indexable {lang} article: {l}')
+        for u in sorted(group - set(links)):
+            errors.append(f'{feed_file} missing article: {u} (Korean: run _tools/build_ko_feed.py)')
+        feed_links += links
+        want = SITE + '/' + feed_file
+        for u in sorted(indexable):
+            if pages[u].lang == lang and pages[u].rss != want:
+                errors.append(f'RSS autodiscovery link on {u} is {pages[u].rss}, want {want}')
 
     # blog index coverage
     for idx, group in ((SITE + '/blog/', en_articles), (SITE + '/ko/blog/', articles - en_articles)):
