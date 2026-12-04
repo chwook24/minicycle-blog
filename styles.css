@@ -72,6 +72,11 @@ img {
   max-width: 100%;
 }
 
+/* <picture> only chooses a WebP source; the <img> keeps its original layout. */
+picture {
+  display: contents;
+}
+
 a {
   color: var(--accent);
   text-decoration-thickness: 1px;

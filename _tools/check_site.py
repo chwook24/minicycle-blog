@@ -29,11 +29,32 @@ class Page(HTMLParser):
         self.in_main = 0
         self.lang = self.og_url = None
         self.main_links = []
+        self.in_picture = 0
+        self.picture_has_webp = False
+        self.img_issues = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == 'main':
             self.in_main += 1
+        if tag == 'picture':
+            self.in_picture += 1
+            self.picture_has_webp = False
+        if tag in ('img', 'source') and a.get('srcset'):
+            for cand in a['srcset'].split(','):
+                if cand.strip():
+                    self.assets.append(cand.strip().split()[0])
+        if tag == 'source' and self.in_picture and a.get('type') == 'image/webp':
+            self.picture_has_webp = True
+        if tag == 'img':
+            src = a.get('src') or ''
+            if not (a.get('width') and a.get('height')):
+                self.img_issues.append(f'img without width/height (layout shift): {src}')
+            if src.endswith(('.jpg', '.jpeg', '.png')) and '/assets/blog-' in '/' + src.split('../')[-1] \
+                    and not (self.in_picture and self.picture_has_webp):
+                self.img_issues.append(f'article image without WebP <picture> source: {src}')
+            if src.endswith('assets/minicycle-app-icon.png'):
+                self.img_issues.append(f'1024px app icon used as a small mark (use a -96/-160 variant): {src}')
         if tag == 'html':
             self.lang = a.get('lang')
         if tag == 'meta' and a.get('property') == 'og:url':
@@ -69,6 +90,8 @@ class Page(HTMLParser):
             self._in_title = False
         if tag == 'main':
             self.in_main -= 1
+        if tag == 'picture':
+            self.in_picture -= 1
         if tag == 'script' and self._in_ld:
             self._in_ld = False
             self.ld.append(self._ld_buf)
@@ -147,6 +170,8 @@ def main():
             t = resolve(u, src)
             if t and not os.path.exists(file_for(t)):
                 errors.append(f'broken asset: {u} -> {src}')
+        for issue in pg.img_issues:
+            errors.append(f'{issue} on {u}')
 
     # redirect stubs: target must exist and be indexable
     for u, pg in redirects.items():
